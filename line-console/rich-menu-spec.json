@@ -1,0 +1,25 @@
+{
+  "officialAccountBasicId": "@808rqgna",
+  "messagingChannelId": "2013071920",
+  "liffId": "2013071924-KZTXndl9",
+  "tiles": [
+    {
+      "tile": 1,
+      "label": "This Week (今週のストーリー)",
+      "type": "URI",
+      "uri": "https://liff.line.me/2013071924-KZTXndl9/?ep=ep-01"
+    },
+    {
+      "tile": 2,
+      "label": "Stops & Stamps (スタンプ)",
+      "type": "URI",
+      "uri": "https://liff.line.me/2013071924-KZTXndl9/?ep=ep-01&tab=stops"
+    },
+    {
+      "tile": 3,
+      "label": "Help / Respond (ヘルプ)",
+      "type": "Text",
+      "text": "Help / Respond"
+    }
+  ]
+}
