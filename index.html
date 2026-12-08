@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Rising Together Now — LINE Story & Community App</title>
+<!-- Pinned LIFF SDK v2.32.0 (v2.31.1+ compliant) -->
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/versions/2.32.0/sdk.js"></script>
+<style>
+  :root {
+    --line-green: #06C755;
+    --line-green-dark: #05a847;
+    --line-green-soft: #e8f9ef;
+    --surface: #ffffff;
+    --bg-canvas: #f5f3ee;
+    --ink: #1e242b;
+    --ink-muted: #5a6573;
+    --border: #dfd8ca;
+    --warm-sand: #f7f3eb;
+    --warm-gold: #c98a2c;
+    --navy: #1b365d;
+    --live-red: #d9383a;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: var(--bg-canvas);
+    color: var(--ink);
+    line-height: 1.48;
+  }
+
+  body.reduced-motion * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  @keyframes animePulse {
+    0%, 100% { opacity: 0.78; }
+    50% { opacity: 1; }
+  }
+  .anime-glow { animation: animePulse 3.6s ease-in-out infinite; }
+
+  @keyframes stickerPopIn {
+    0% { transform: scale(0.65) rotate(-6deg); opacity: 0; }
+    70% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .sticker-pop-anim { animation: stickerPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+  .app-shell {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 24px rgba(16, 24, 40, 0.08);
+    position: relative;
+  }
+
+  /* Top Header */
+  .top-header {
+    background: #1f2733;
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2.5px solid var(--line-green);
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--line-green);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-name { font-size: 14px; font-weight: 800; }
+  .brand-sub { font-size: 10px; color: #b7c4d6; }
+
+  .header-actions {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .mini-btn {
+    border: 1px solid rgba(255,255,255,0.24);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .mini-btn.active {
+    background: var(--line-green);
+    border-color: var(--line-green);
+  }
+
+  /* Navigation Tabs */
+  .nav-bar {
+    background: var(--warm-sand);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-pill {
+    border: 1px solid #d4cbb3;
+    background: #fff;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .nav-pill.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  /* Main Content Area */
+  .main-body {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+  }
+
+  .truth-banner {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background: #e6f4ea;
+    color: #137333;
+    border: 1px solid #ceead6;
+  }
+
+  .beat-progress {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .beat-pip {
+    height: 4px;
+    flex: 1;
+    background: #e2e8f0;
+    border-radius: 2px;
+  }
+  .beat-pip.done { background: var(--line-green); }
+  .beat-pip.current { background: var(--navy); }
+
+  .art-stage {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #16202e;
+    background: #162238;
+    margin-bottom: 12px;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(15, 23, 36, 0.14);
+  }
+  .mute-cue {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    background: rgba(16, 24, 38, 0.9);
+    border-left: 3px solid var(--line-green);
+    color: #fff;
+    font-size: 11px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    display: none;
+  }
+  body.audio-muted .mute-cue { display: block; }
+
+  .beat-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    color: var(--navy);
+  }
+  .beat-copy {
+    font-size: 13.5px;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+
+  .story-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .st-btn {
+    padding: 10px 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .st-btn.primary {
+    background: var(--line-green);
+    color: #fff;
+    border-color: var(--line-green);
+  }
+  .st-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .stream-cta {
+    display: none;
+    width: 100%;
+    padding: 11px 12px;
+    background: var(--live-red);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+    margin-bottom: 12px;
+  }
+  .stream-cta.visible { display: block; }
+
+  .card-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .card-box.highlight {
+    background: #f4f8fd;
+    border-color: #cfe0f5;
+  }
+  .stamp-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: var(--ink-muted);
+  }
+  .stamp-badge.collected {
+    background: var(--line-green-soft);
+    color: var(--line-green-dark);
+  }
+
+  .primary-btn {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--line-green);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .progress-track {
+    height: 8px;
+    background: #dce7f5;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--line-green);
+    transition: width 0.3s ease;
+  }
+
+  /* Unrelated 2D Flat LINE Sticker Pop-Up Toast */
+  .sticker-toast {
+    position: fixed;
+    bottom: 64px;
+    right: 16px;
+    z-index: 40;
+    background: rgba(255,255,255,0.97);
+    border: 2.5px solid #1e242b;
+    border-radius: 18px;
+    padding: 8px 10px 6px;
+    box-shadow: 0 10px 24px rgba(16,24,40,0.22);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 136px;
+    cursor: pointer;
+  }
+  .sticker-toast.visible { display: flex; }
+  .sticker-toast-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-top: 2px;
+  }
+
+  /* Footer Bar */
+  .app-footer {
+    padding: 8px 14px;
+    border-top: 1px solid var(--border);
+    background: #faf9f6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Sticker Pop-Up Toast -->
+  <div class="sticker-toast sticker-pop-anim" id="sticker-toast" onclick="this.classList.remove('visible')">
+    <div id="sticker-toast-svg"></div>
+    <div class="sticker-toast-label" id="sticker-toast-label">おつかれさま!</div>
+  </div>
+
+  <header class="top-header">
+    <div class="brand-lockup">
+      <div class="brand-mark">RT</div>
+      <div>
+        <div class="brand-name">Rising Together Now</div>
+        <div class="brand-sub" id="env-status-sub">Fussa · Chuo Ome Line</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="mini-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="mini-btn" id="btn-ja" onclick="setLang('ja')">日本語</button>
+      <button class="mini-btn" id="btn-mute" onclick="toggleMute()">Mute</button>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-pills">
+      <button class="nav-pill active" id="pill-story" onclick="switchTab('story')">Story</button>
+      <button class="nav-pill" id="pill-stops" onclick="switchTab('stops')">Stops (<span id="stamp-pill-count">0</span>/3)</button>
+      <button class="nav-pill" id="pill-cohort" onclick="switchTab('cohort')">Jan 24 Group</button>
+      <button class="nav-pill" id="pill-more" onclick="switchTab('more')">Coming Up</button>
+    </div>
+    <button class="nav-pill" onclick="closeLiffWindow()" style="background:#eef2f6;">✕ Chat</button>
+  </nav>
+
+  <main class="main-body">
+    <!-- Conditional Live Stream Link (Populates when Rick shares URL in active-manifest.json) -->
+    <a href="#" target="_blank" rel="noopener noreferrer" class="stream-cta" id="live-stream-banner">
+      🔴 Watch Lenda Live · Sunday, Jan 24, 2027
+    </a>
+
+    <!-- TAB 1: STORY -->
+    <section id="tab-story">
+      <div class="beat-progress" id="beat-pips"></div>
+      <div class="truth-banner" id="truth-badge"></div>
+      <div class="art-stage" id="art-stage"></div>
+      <h2 class="beat-title" id="beat-title"></h2>
+      <p class="beat-copy" id="beat-copy"></p>
+
+      <div class="story-controls">
+        <button class="st-btn" id="btn-prev" onclick="stepBeat(-1)">← Back</button>
+        <button class="st-btn" id="btn-replay" onclick="replayStory()">Replay</button>
+        <button class="st-btn primary" id="btn-next" onclick="stepBeat(1)">Next Beat →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: MERCHANT STOPS -->
+    <section id="tab-stops" style="display:none;">
+      <h3 style="margin:0 0 4px; font-size:15px; color:var(--navy);">Fussa Neighborhood Story Stops</h3>
+      <p style="margin:0 0 10px; font-size:12px; color:var(--ink-muted);">Stamps save directly on your phone—no registration or personal info required.</p>
+      <div id="stops-list"></div>
+    </section>
+
+    <!-- TAB 3: JAN 24 COHORT -->
+    <section id="tab-cohort" style="display:none;">
+      <div class="card-box highlight">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px; color:var(--navy);" id="cohort-title">Jan 24, 2027 · Lenda Supporter Cohort</strong>
+          <span class="stamp-badge" id="cohort-badge">Open</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:6px 0;" id="cohort-desc">
+          Gathering neighbors from Fussa to cheer on Ringside Fitness Gym fighter Lenda in Tokyo on Sunday, January 24, 2027.
+        </p>
+        <div style="font-size:12.5px; font-weight:700; color:var(--navy);">
+          Supporter Check-Ins: <span id="cohort-counter-label">18 / 25</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="cohort-bar" style="width:72%;"></div>
+        </div>
+        <button class="primary-btn" id="btn-cohort-join" onclick="joinCohort()" style="margin-top:8px;">
+          Check In to Jan 24 Cohort
+        </button>
+      </div>
+
+      <div class="card-box">
+        <strong style="font-size:13px; color:var(--navy);">Commemorative Supporter Sticker</strong>
+        <p style="font-size:12px; color:var(--ink-muted); margin:4px 0 8px;">
+          Check in to the cohort and collect at least 1 Fussa stop stamp to unlock your commemorative digital sticker on this device.
+        </p>
+        <div id="sticker-reward-slot" style="padding:10px; border-radius:8px; background:#f8fafc; text-align:center; font-size:12px; font-weight:700; color:var(--ink-muted); border:1px dashed var(--border);">
+          🔒 Fussa × Ringside × Lenda Sticker (Locked)
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COMING EPISODES & ARCHIVE -->
+    <section id="tab-more" style="display:none;">
+      <h3 style="margin:0 0 4px; font-size:15px; color:var(--navy);">Coming Episodes & Archive</h3>
+      <p style="margin:0 0 10px; font-size:12px; color:var(--ink-muted);">Preview upcoming weekly chapters along the Chuo Ome Line and Tokyo.</p>
+      <div id="teasers-list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Saved locally on device · 0B server PII</span>
+    <span id="liff-mode-label">LIFF v2.32.0</span>
+  </footer>
+</div>
+
+<script>
+  const SCENES = {
+    beat1Street: `<svg viewBox="0 0 400 220" width="100%" height="220" style="display:block;">
+      <defs><linearGradient id="b1Sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e325c"/><stop offset="55%" stop-color="#c95b53"/><stop offset="100%" stop-color="#ffc371"/></linearGradient></defs>
+      <rect width="400" height="155" fill="url(#b1Sky)"/>
+      <circle cx="320" cy="96" r="28" fill="#fff2c2" opacity="0.9"/>
+      <polygon points="0,150 400,150 400,220 0,220" fill="#232b38"/>
+      <g stroke="#121822" stroke-width="2">
+        <polygon points="10,48 148,74 148,162 10,174" fill="#2b4566"/>
+        <rect x="22" y="88" width="54" height="44" rx="2" fill="#ffe29a"/>
+        <rect x="86" y="94" width="48" height="58" rx="2" fill="#ffcf75"/>
+        <text x="76" y="72" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff" stroke="none">FUSSA · CHUO OME LINE</text>
+        <rect x="218" y="96" width="174" height="44" rx="4" fill="#e2e8f0"/>
+        <rect x="218" y="122" width="174" height="9" fill="#f97316" stroke="none"/>
+        <rect x="230" y="103" width="28" height="14" rx="2" fill="#fff2b2"/>
+        <rect x="268" y="103" width="28" height="14" rx="2" fill="#fff2b2"/>
+        <rect x="306" y="103" width="28" height="14" rx="2" fill="#fff2b2"/>
+        <rect x="344" y="103" width="28" height="14" rx="2" fill="#fff2b2"/>
+      </g>
+      <line x1="164" y1="14" x2="164" y2="166" stroke="#111722" stroke-width="4"/>
+      <path d="M0,24 Q82,42 164,28 Q282,44 400,18" fill="none" stroke="#111722" stroke-width="1.4"/>
+    </svg>`,
+    beat2Gym: `<svg viewBox="0 0 400 220" width="100%" height="220" style="display:block;">
+      <defs>
+        <linearGradient id="gymWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b2b44"/><stop offset="100%" stop-color="#2e4363"/></linearGradient>
+        <linearGradient id="animeShaft" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#fff3c4" stop-opacity="0.52"/><stop offset="100%" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="400" height="220" fill="url(#gymWall)"/>
+      <rect x="26" y="16" width="84" height="44" rx="2" fill="#ffeaa7" stroke="#111722" stroke-width="2"/>
+      <rect x="126" y="16" width="84" height="44" rx="2" fill="#ffeaa7" stroke="#111722" stroke-width="2"/>
+      <polygon points="26,60 110,60 230,210 70,210" fill="url(#animeShaft)" class="anime-glow"/>
+      <rect x="232" y="22" width="146" height="32" rx="4" fill="#f7f3eb" stroke="#111722" stroke-width="2"/>
+      <text x="305" y="37" text-anchor="middle" font-size="10" font-weight="900" fill="#1b365d">RINGSIDE FITNESS GYM</text>
+      <text x="305" y="49" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c93b3b">FUSSA · RICK & LENDA</text>
+      <polygon points="72,158 358,158 386,214 48,214" fill="#e9e1d0" stroke="#111722" stroke-width="2"/>
+      <line x1="84" y1="108" x2="346" y2="108" stroke="#c93b3b" stroke-width="3"/>
+      <line x1="84" y1="126" x2="346" y2="126" stroke="#ffffff" stroke-width="3"/>
+      <line x1="84" y1="144" x2="346" y2="144" stroke="#1b365d" stroke-width="3"/>
+    </svg>`,
+    beat3Tokyo: `<svg viewBox="0 0 400 220" width="100%" height="220" style="display:block;">
+      <defs>
+        <linearGradient id="arenaBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#1e355d"/></linearGradient>
+        <linearGradient id="spotCone" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#fff4cc" stop-opacity="0.65"/><stop offset="100%" stop-color="#fff4cc" stop-opacity="0.04"/></linearGradient>
+      </defs>
+      <rect width="400" height="220" fill="url(#arenaBg)"/>
+      <g fill="#192c4d" stroke="#2d4875" stroke-width="1">
+        <rect x="18" y="24" width="32" height="84"/><rect x="56" y="14" width="38" height="94"/>
+        <rect x="308" y="22" width="34" height="86"/><rect x="348" y="12" width="36" height="96"/>
+      </g>
+      <polygon points="145,20 55,190 235,190" fill="url(#spotCone)" class="anime-glow"/>
+      <polygon points="255,20 165,190 345,190" fill="url(#spotCone)" class="anime-glow"/>
+      <polygon points="90,148 310,148 348,205 52,205" fill="#f7f3eb" stroke="#111722" stroke-width="2"/>
+      <rect x="96" y="164" width="208" height="28" rx="4" fill="#142338" stroke="#ffd166" stroke-width="1.8"/>
+      <text x="200" y="177" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffd166">SUN, JAN 24, 2027 · TOKYO BOUT</text>
+      <text x="200" y="188" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">BACKING LENDA · FUSSA COHORT</text>
+    </svg>`,
+    beat4Trail: `<svg viewBox="0 0 400 220" width="100%" height="220" style="display:block;">
+      <rect width="400" height="220" fill="#f2ece1"/>
+      <path d="M20,185 Q140,120 200,110 T380,38" fill="none" stroke="#1b365d" stroke-width="12" stroke-linecap="round"/>
+      <path d="M20,185 Q140,120 200,110 T380,38" fill="none" stroke="#f97316" stroke-width="4" stroke-dasharray="10 6" stroke-linecap="round" class="anime-glow"/>
+      <g stroke="#111722" stroke-width="2">
+        <rect x="28" y="30" width="112" height="58" rx="8" fill="#ffffff"/>
+        <text x="84" y="52" text-anchor="middle" font-size="10" font-weight="900" fill="#06C755" stroke="none">STOP 01 · STAMP</text>
+        <text x="84" y="68" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1b365d" stroke="none">Ringside Gym</text>
+        <rect x="148" y="132" width="112" height="58" rx="8" fill="#ffffff"/>
+        <text x="204" y="154" text-anchor="middle" font-size="10" font-weight="900" fill="#06C755" stroke="none">STOP 02 · STAMP</text>
+        <text x="204" y="170" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1b365d" stroke="none">Fussa Local Stop</text>
+        <rect x="264" y="42" width="114" height="58" rx="8" fill="#1b365d"/>
+        <text x="321" y="64" text-anchor="middle" font-size="10" font-weight="900" fill="#ffd166" stroke="none">JAN 24 COHORT</text>
+        <text x="321" y="80" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff" stroke="none">Watch & Cheer Lenda</text>
+      </g>
+    </svg>`,
+    ep02Cafe: `<svg viewBox="0 0 400 220" width="100%" height="220" style="display:block;">
+      <rect width="400" height="220" fill="#4a2e20"/>
+      <rect x="24" y="24" width="140" height="96" rx="4" fill="#ffe9b8" stroke="#111722" stroke-width="2"/>
+      <rect x="20" y="138" width="360" height="64" rx="6" fill="#b87a3d" stroke="#111722" stroke-width="2"/>
+      <text x="200" y="172" text-anchor="middle" font-size="12" font-weight="900" fill="#fff8ee">EPISODE 02 · FUSSA TABLES & VINYL</text>
+    </svg>`
+  };
+
+  // Embedded fallback payload so index.html works both over HTTPS and local file preview
+  const FALLBACK_MANIFEST = {
+    currentEpisode: "ep-01",
+    liffSdk: "2.32.0",
+    streamLinkUrl: null,
+    streamButtonLabelEn: "Watch Lenda Live · Jan 24",
+    streamButtonLabelJa: "レンダ選手 1/24 試合をライブ観戦",
+    comingTeasers: [
+      {
+        episodeId: "ep-02",
+        releaseLabel: "Next Week · EP-02",
+        titleEn: "Coffee, Vinyl & Shared Tables in Fussa",
+        titleJa: "福生のコーヒーとレコード、共有される食卓",
+        subtitleEn: "Two family-run Fussa shops along the stamp route.",
+        subtitleJa: "スタンプルート沿いの2つの地域店舗を訪ねます。"
+      },
+      {
+        episodeId: "ep-03",
+        releaseLabel: "Fight Week · EP-03",
+        titleEn: "Old Temples & Tokyo Towers",
+        titleJa: "歴史ある寺社と東京の高層ビル群",
+        subtitleEn: "Following Lenda from Fussa to Jan 24 fight night.",
+        subtitleJa: "福生から1月24日の東京決戦へレンダ選手を追います。"
+      }
+    ]
+  };
+
+  const FALLBACK_EP01 = {
+    episodeId: "ep-01",
+    featuredEvent: {
+      cohortTitleEn: "Jan 24, 2027 · Lenda Supporter Cohort",
+      cohortTitleJa: "2027年1月24日 · レンダ選手応援コホート",
+      cohortTarget: 25
+    },
+    beats: [
+      {
+        sceneKey: "beat1Street",
+        truthLabelEn: "VERIFIED PLACE · Kumagawa, Fussa (Chuo Ome Line Corridor)",
+        truthLabelJa: "確認済みの場所 · 福生市熊川（中央・青梅線エリア）",
+        titleEn: "1. Everyday Crossroads Along the Line",
+        titleJa: "1. 中央・青梅線沿いの日常の交差点",
+        copyEn: "Along the Chuo Ome Line in Fussa, everyday life moves at a welcoming neighborhood pace—where shopkeepers, students, and longtime residents share the same crosswalks, evening train crossings, and community spaces.",
+        copyJa: "福生を通る中央・青梅線沿いでは、地元の店主や学生、長く暮らす住民たちが同じ横断歩道や夕暮れの踏切、地域の集いの場を行き交いながら、日常のつながりを育んでいます。",
+        muteCueEn: "[Visual Cue: Silver-and-orange Chuo Ome Line train passing a Fussa crossing at sunset beside warm storefronts.]",
+        muteCueJa: "[視覚キュー: 夕暮れの福生の踏切を通過する中央・青梅線の電車と、灯りのともる商店街]"
+      },
+      {
+        sceneKey: "beat2Gym",
+        truthLabelEn: "VERIFIED HUB · Ringside Fitness Gym (Rick Yoshimura & Lenda)",
+        truthLabelJa: "確認済みの拠点 · リングサイド・フィットネスジム",
+        titleEn: "2. More Than a Boxing Gym",
+        titleJa: "2. ボクシングジム以上のコミュニティ",
+        copyEn: "Inside Ringside Fitness Gym, led by former Japanese Lightweight Champion Rick Yoshimura, beginners, youth as young as six, and fighters like Lenda train under one roof—turning neighbors into genuine friends.",
+        copyJa: "元日本ライト級王者リック吉村氏が率いるリングサイド・フィットネスジムでは、6歳の子どもから初心者、レンダ選手までが同じ屋根の下で練習し、世代や国籍を超えて友情を育んでいます。",
+        muteCueEn: "[Visual Cue: Diagonal sunbeams across the canvas ring; sparring partners trading combinations inside Ringside Gym.]",
+        muteCueJa: "[視覚キュー: リングに差し込む夕陽の光と、スパーリングで技を交わす練習生たち]"
+      },
+      {
+        sceneKey: "beat3Tokyo",
+        truthLabelEn: "CONFIRMED DATE · Sunday, January 24, 2027 (Tokyo Bout)",
+        truthLabelJa: "日程確定 · 2027年1月24日（日）東京開催マッチ",
+        titleEn: "3. Jan 24, 2027: Lenda Steps Into the Ring",
+        titleJa: "3. 2027年1月24日、レンダ選手が東京のリングへ",
+        copyEn: "On Sunday, January 24, 2027, Ringside fighter Lenda fights in Tokyo. Whether you're cheering ringside or watching via Rick's upcoming stream link from Fussa, join the supporter cohort to back Lenda together.",
+        copyJa: "2027年1月24日（日）、リングサイドジムのレンダ選手が東京のリングに挑みます。会場で応援する方も、福生から配信で見守る方も、地域の応援コホートに参加して声援を届けましょう。",
+        muteCueEn: "[Visual Cue: Tokyo skyline behind arena glass; spotlights beaming down onto the Jan 24 ring.]",
+        muteCueJa: "[視覚キュー: アリーナの窓越しに見える東京の高層ビル群と、1月24日のリングを照らすスポットライト]"
+      },
+      {
+        sceneKey: "beat4Trail",
+        truthLabelEn: "COMMUNITY ACTION · Local Stops & Supporter Check-In",
+        truthLabelJa: "コミュニティ参加 · 地元の立ち寄りスポット＆応援チェックイン",
+        titleEn: "4. Walk the Block, Back Lenda",
+        titleJa: "4. 街を歩き、レンダ選手を応援しよう",
+        copyEn: "Visit Ringside Gym and two neighboring Fussa shops to collect digital stamps on your device—and check into the January 24 supporter cohort to help unlock sponsor-backed community and youth sports funds.",
+        copyJa: "リングサイドジムと福生の2つの協力店を訪れてデジタルスタンプを集め、1月24日の応援コホートに参加してスポンサー提供の地域コミュニティ・ユース支援基金をアンロックしましょう。",
+        muteCueEn: "[Visual Cue: Interactive Fussa walking trail connecting Ringside Gym, local stops, and the Jan 24 cohort.]",
+        muteCueJa: "[視覚キュー: リングサイドジムと福生の協力店、1月24日応援コホートをつなぐルートマップ]"
+      }
+    ],
+    stops: [
+      {
+        id: "m-ringside",
+        nameEn: "Ringside Fitness Gym",
+        nameJa": "リングサイド・フィットネスジム",
+        roleEn: "Primary Civic Hub & Boxing Gym · Kumagawa, Fussa",
+        roleJa": "地域交流ハブ＆ボクシングジム · 福生市熊川",
+        descEn: "Led by Rick Yoshimura along the Chuo Ome Line. Home gym of fighter Lenda (fighting Jan 24, 2027).",
+        descJa": "中央・青梅線沿いでリック吉村氏が率いるジム。2027年1月24日出場のレンダ選手のホームジム。"
+      },
+      {
+        id: "m-stop-02",
+        nameEn: "Fussa Partner Stop 02 (Editable Slot)",
+        nameJa: "福生協力店スロット 02（編集可能）",
+        roleEn: "Featured Coffee / Bakery Stop · Fussa City",
+        roleJa: "地域のコーヒー・ベーカリー拠点 · 福生市",
+        descEn": "Wave 1 $0 pilot stop with a passive table-tent QR placard.",
+        descJa: "卓上QRカードを置くだけの負担ゼロ参加店舗枠。"
+      },
+      {
+        id: "m-stop-03",
+        nameEn: "Fussa Partner Stop 03 (Editable Slot)",
+        nameJa: "福生協力店スロット 03（編集可能）",
+        roleEn: "Local Food / Eatery Stop · Fussa City",
+        roleJa: "地域の食事処拠点 · 福生市",
+        descEn": "Wave 1 $0 pilot stop welcoming neighbors after training.",
+        descJa: "練習後の地域の仲間を迎える負担ゼロ参加店舗枠。"
+      }
+    ]
+  };
+
+  let manifestData = FALLBACK_MANIFEST;
+  let episodeData = FALLBACK_EP01;
+
+  // Device-first local state (0 bytes personal data sent to server)
+  let userState = JSON.parse(localStorage.getItem("rt_now_v1_state") || "null") || {
+    lang: "en",
+    muted: false,
+    beatIndex: 0,
+    stamps: {},
+    cohortJoined: false,
+    cohortBaseCount: 18
+  };
+
+  function saveLocalState() {
+    localStorage.setItem("rt_now_v1_state", JSON.stringify(userState));
+  }
+
+  function popSticker(label) {
+    const toast = document.getElementById("sticker-toast");
+    document.getElementById("sticker-toast-svg").innerHTML = `
+      <svg viewBox="0 0 96 76" width="80" height="64">
+        <circle cx="48" cy="40" r="30" fill="#ffffff" stroke="#ffffff" stroke-width="6"/>
+        <circle cx="48" cy="40" r="28" fill="#ffd97d" stroke="#1e242b" stroke-width="2.5"/>
+        <circle cx="39" cy="36" r="3" fill="#1e242b"/>
+        <circle cx="57" cy="36" r="3" fill="#1e242b"/>
+        <path d="M41,45 Q48,52 55,45" fill="none" stroke="#1e242b" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`;
+    document.getElementById("sticker-toast-label").textContent = label;
+    toast.classList.remove("visible");
+    void toast.offsetWidth;
+    toast.classList.add("visible");
+  }
+
+  async function initApp() {
+    const params = new URLSearchParams(window.location.search);
+    const requestedEp = params.get("ep");
+    const requestedTab = params.get("tab");
+
+    try {
+      const mRes = await fetch("./active-manifest.json", { cache: "no-store" });
+      if (mRes.ok) manifestData = await mRes.json();
+      const targetEp = requestedEp || manifestData.currentEpisode || "ep-01";
+      const eRes = await fetch(`./episodes/${targetEp}.json`, { cache: "no-store" });
+      if (eRes.ok) episodeData = await eRes.json();
+    } catch (e) {
+      // Uses embedded fallback cleanly when opened locally
+    }
+
+    // Initialize LIFF SDK v2.32.0 with clean browser fallback
+    try {
+      const lockRes = await fetch("./env.lock.json");
+      const lockCfg = lockRes.ok ? await lockRes.json() : null;
+      const targetLiffId = (lockCfg && lockCfg.allowedLiffId) || "2013071924-KZTXndl9";
+      if (window.liff && targetLiffId) {
+        await window.liff.init({ liffId: targetLiffId });
+        document.getElementById("liff-mode-label").textContent =
+          window.liff.isInClient() ? "LINE WebView · Connected" : "External Browser · Connected";
+      }
+    } catch (err) {
+      document.getElementById("liff-mode-label").textContent = "Preview Mode · Local Ready";
+    }
+
+    renderAll();
+    if (requestedTab && ["story", "stops", "cohort", "more"].includes(requestedTab)) {
+      switchTab(requestedTab);
+    }
+  }
+
+  function closeLiffWindow() {
+    if (window.liff && window.liff.isInClient()) {
+      window.liff.closeWindow();
+    } else {
+      alert("In LINE mobile app, this button closes the LIFF screen and returns directly to the Official Account chat.");
+    }
+  }
+
+  function setLang(lang) {
+    userState.lang = lang;
+    saveLocalState();
+    renderAll();
+  }
+
+  function toggleMute() {
+    userState.muted = !userState.muted;
+    saveLocalState();
+    renderAll();
+  }
+
+  function switchTab(tab) {
+    ["story", "stops", "cohort", "more"].forEach(t => {
+      document.getElementById(`pill-${t}`).classList.toggle("active", t === tab);
+      document.getElementById(`tab-${t}`).style.display = t === tab ? "block" : "none";
+    });
+  }
+
+  function stepBeat(delta) {
+    const next = userState.beatIndex + delta;
+    if (next >= episodeData.beats.length) {
+      popSticker("おつかれさま! · Nice!");
+      switchTab("stops");
+      return;
+    }
+    if (next >= 0) {
+      userState.beatIndex = next;
+      if (userState.beatIndex === 2) popSticker("ファイト! · Go Lenda!");
+      saveLocalState();
+      renderStory();
+    }
+  }
+
+  function replayStory() {
+    userState.beatIndex = 0;
+    saveLocalState();
+    renderStory();
+  }
+
+  function collectStamp(id) {
+    if (!userState.stamps[id]) {
+      userState.stamps[id] = true;
+      saveLocalState();
+      popSticker("スタンプGET! · Stamped!");
+      renderAll();
+    }
+  }
+
+  function joinCohort() {
+    if (!userState.cohortJoined) {
+      userState.cohortJoined = true;
+      saveLocalState();
+      popSticker("応援参加! · Joined!");
+      renderAll();
+    }
+  }
+
+  function renderStory() {
+    const isJa = userState.lang === "ja";
+    const beat = episodeData.beats[userState.beatIndex] || episodeData.beats[0];
+    document.getElementById("beat-pips").innerHTML = episodeData.beats.map((_, i) =>
+      `<div class="beat-pip ${i < userState.beatIndex ? "done" : i === userState.beatIndex ? "current" : ""}"></div>`
+    ).join("");
+    document.getElementById("truth-badge").textContent = isJa ? beat.truthLabelJa : beat.truthLabelEn;
+    const svg = SCENES[beat.sceneKey] || SCENES.beat1Street;
+    const cue = isJa ? beat.muteCueJa : beat.muteCueEn;
+    document.getElementById("art-stage").innerHTML = `${svg}<div class="mute-cue">${cue}</div>`;
+    document.getElementById("beat-title").textContent = isJa ? beat.titleJa : beat.titleEn;
+    document.getElementById("beat-copy").textContent = isJa ? beat.copyJa : beat.copyEn;
+    document.getElementById("btn-prev").disabled = userState.beatIndex === 0;
+    document.getElementById("btn-next").textContent =
+      userState.beatIndex === episodeData.beats.length - 1
+        ? (isJa ? "次へ：地域の店へ →" : "Next: Fussa Stops →")
+        : (isJa ? "次の場面 →" : "Next Beat →");
+  }
+
+  function renderAll() {
+    const isJa = userState.lang === "ja";
+    document.getElementById("btn-en").classList.toggle("active", !isJa);
+    document.getElementById("btn-ja").classList.toggle("active", isJa);
+    document.body.classList.toggle("audio-muted", userState.muted);
+    document.getElementById("btn-mute").classList.toggle("active", userState.muted);
+
+    // Live Stream Banner
+    const streamBanner = document.getElementById("live-stream-banner");
+    if (manifestData.streamLinkUrl) {
+      streamBanner.href = manifestData.streamLinkUrl;
+      streamBanner.textContent = "🔴 " + (isJa ? manifestData.streamButtonLabelJa : manifestData.streamButtonLabelEn);
+      streamBanner.classList.add("visible");
+    } else {
+      streamBanner.classList.remove("visible");
+    }
+
+    renderStory();
+
+    // Stops
+    const stampCount = Object.keys(userState.stamps).length;
+    document.getElementById("stamp-pill-count").textContent = stampCount;
+    document.getElementById("stops-list").innerHTML = (episodeData.stops || []).map(s => {
+      const done = !!userState.stamps[s.id];
+      return `
+        <div class="card-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <strong style="font-size:13.5px; color:var(--navy);">${isJa ? s.nameJa : s.nameEn}</strong>
+              <div style="font-size:11px; color:var(--ink-muted);">${isJa ? s.roleJa : s.roleEn}</div>
+            </div>
+            <span class="stamp-badge ${done ? "collected" : ""}">${done ? "✓ Stamped" : "Unvisited"}</span>
+          </div>
+          <p style="font-size:12px; margin:6px 0 8px;">${isJa ? s.descJa : s.descEn}</p>
+          <button class="nav-pill" style="${done ? "" : "background:var(--line-green); color:#fff; border-color:var(--line-green);"}" onclick="collectStamp('${s.id}')">
+            ${done ? "Saved on Phone" : "Collect Stop Stamp"}
+          </button>
+        </div>`;
+    }).join("");
+
+    // Cohort
+    const target = (episodeData.featuredEvent && episodeData.featuredEvent.cohortTarget) || 25;
+    const count = userState.cohortBaseCount + (userState.cohortJoined ? 1 : 0);
+    const pct = Math.min(100, Math.round((count / target) * 100));
+    document.getElementById("cohort-counter-label").textContent = `${count} / ${target}`;
+    document.getElementById("cohort-bar").style.width = `${pct}%`;
+    const joinBtn = document.getElementById("btn-cohort-join");
+    joinBtn.disabled = userState.cohortJoined;
+    joinBtn.textContent = userState.cohortJoined ? "✓ Checked In to Jan 24 Cohort" : "Check In to Jan 24 Cohort";
+    if (userState.cohortJoined) {
+      document.getElementById("cohort-badge").textContent = "Checked In";
+      document.getElementById("cohort-badge").classList.add("collected");
+    }
+
+    const rewardSlot = document.getElementById("sticker-reward-slot");
+    if (userState.cohortJoined && stampCount >= 1) {
+      rewardSlot.style.background = "var(--line-green-soft)";
+      rewardSlot.style.color = "var(--line-green-dark)";
+      rewardSlot.style.border = "1px solid var(--line-green)";
+      rewardSlot.textContent = "🥊 UNLOCKED: Fussa × Ringside × Lenda Jan 24 Digital Sticker!";
+    }
+
+    // Coming Up Teasers
+    document.getElementById("teasers-list").innerHTML = (manifestData.comingTeasers || []).map(t => `
+      <div class="card-box">
+        <div style="font-size:10.5px; font-weight:800; color:var(--warm-gold);">${t.releaseLabel}</div>
+        <strong style="font-size:13.5px; color:var(--navy);">${isJa ? t.titleJa : t.titleEn}</strong>
+        <p style="font-size:12px; color:var(--ink-muted); margin:4px 0 0;">${isJa ? t.subtitleJa : t.subtitleEn}</p>
+      </div>
+    `).join("");
+  }
+
+  initApp();
+</script>
+</body>
+</html>
