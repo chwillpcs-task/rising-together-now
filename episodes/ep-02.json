@@ -1,0 +1,61 @@
+{
+  "episodeId": "ep-02",
+  "town": "Fussa City, Tokyo",
+  "transitAnchor": "Chuo Ome Line",
+  "badgeEn": "EPISODE 02 · FUSSA CORRIDOR",
+  "badgeJa": "第2話 · 福生エリア",
+  "titleEn": "Coffee, Vinyl & Shared Tables in Fussa",
+  "titleJa": "福生のコーヒーとレコード、共有される食卓",
+  "summaryEn": "Meet the shopkeepers and neighbors who turned Fussa's local streets into a welcoming bridge between cultures.",
+  "summaryJa": "福生の通りを温かな文化交流の架け橋に変えた店主たちと隣人たちの物語。",
+  "beats": [
+    {
+      "beatNumber": 1,
+      "sceneKey": "ep02Cafe",
+      "truthStatus": "verified",
+      "truthLabelEn": "VERIFIED PLACE · Fussa Neighborhood Corridor",
+      "truthLabelJa": "確認済みの場所 · 福生コミュニティエリア",
+      "titleEn": "1. Doors Kept Open for Decades",
+      "titleJa": "1. 何十年も開かれ続けた扉",
+      "copyEn": "Episode 02 steps next door from Ringside Gym into the family-run cafés and vintage shops of Fussa where conversations happen across counters in both English and Japanese.",
+      "copyJa": "第2話ではリングサイドジムの隣にあるカフェやショップへ。カウンター越しに英語と日本語が混ざり合う日常を訪ねます。",
+      "muteCueEn": "[Visual Cue: Morning sunbeams hitting vintage vinyl records and a wooden coffee counter.]",
+      "muteCueJa": "[視覚キュー: ヴィンテージレコードと木のカウンターに差し込む朝の光]"
+    }
+  ],
+  "stops": [
+    {
+      "id": "m-ringside",
+      "nameEn": "Ringside Fitness Gym",
+      "nameJa": "リングサイド・フィットネスジム",
+      "roleEn": "Primary Civic Hub & Boxing Gym · Kumagawa, Fussa",
+      "roleJa": "地域交流ハブ＆ボクシングジム · 福生市熊川",
+      "descEn": "Led by Rick Yoshimura along the Chuo Ome Line. Home gym of fighter Lenda (fighting Jan 24, 2027).",
+      "descJa": "中央・青梅線沿いでリック吉村氏が率いるジム。2027年1月24日出場のレンダ選手のホームジム。",
+      "tier": "wave1-pilot",
+      "consentLogged": false
+    },
+    {
+      "id": "m-stop-02",
+      "nameEn": "Fussa Partner Stop 02 (Editable Slot)",
+      "nameJa": "福生協力店スロット 02（編集可能）",
+      "roleEn": "Featured Coffee / Bakery Stop · Fussa City",
+      "roleJa": "地域のコーヒー・ベーカリー拠点 · 福生市",
+      "descEn": "Wave 1 $0 pilot stop with a passive table-tent QR placard.",
+      "descJa": "卓上QRカードを置くだけの負担ゼロ参加店舗枠。",
+      "tier": "wave1-pilot",
+      "consentLogged": false
+    },
+    {
+      "id": "m-stop-03",
+      "nameEn": "Fussa Partner Stop 03 (Editable Slot)",
+      "nameJa": "福生協力店スロット 03（編集可能）",
+      "roleEn": "Local Food / Eatery Stop · Fussa City",
+      "roleJa": "地域の食事処拠点 · 福生市",
+      "descEn": "Wave 1 $0 pilot stop welcoming neighbors after training.",
+      "descJa": "練習後の地域の仲間を迎える負担ゼロ参加店舗枠。",
+      "tier": "wave1-pilot",
+      "consentLogged": false
+    }
+  ]
+}
