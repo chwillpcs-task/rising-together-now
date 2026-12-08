@@ -677,33 +677,46 @@
     const requestedEp = params.get("ep");
     const requestedTab = params.get("tab");
 
-    try {
-      const mRes = await fetch("./active-manifest.json", { cache: "no-store" });
-      if (mRes.ok) manifestData = await mRes.json();
-      const targetEp = requestedEp || manifestData.currentEpisode || "ep-01";
-      const eRes = await fetch(`./episodes/${targetEp}.json`, { cache: "no-store" });
-      if (eRes.ok) episodeData = await eRes.json();
-    } catch (e) {
-      // Uses embedded fallback cleanly when opened locally
+    // Paint initial fallback content immediately so the view is never blank while network/SDK initializes
+    renderAll();
+    if (requestedTab && ["story", "stops", "cohort", "more"].includes(requestedTab)) {
+      switchTab(requestedTab);
     }
 
-    // Initialize LIFF SDK v2.32.0 with clean browser fallback
+    try {
+      const mRes = await fetch("./active-manifest.json", { cache: "no-store" });
+      if (mRes.ok) {
+        const fetchedManifest = await mRes.json();
+        if (fetchedManifest && typeof fetchedManifest === "object") manifestData = fetchedManifest;
+      }
+      const targetEp = requestedEp || manifestData.currentEpisode || "ep-01";
+      const eRes = await fetch(`./episodes/${targetEp}.json`, { cache: "no-store" });
+      if (eRes.ok) {
+        const fetchedEp = await eRes.json();
+        if (fetchedEp && Array.isArray(fetchedEp.beats) && fetchedEp.beats.length > 0) {
+          episodeData = fetchedEp;
+        }
+      }
+      renderAll();
+    } catch (e) {
+      // Keeps embedded fallback if offline or blocked
+    }
+
+    // Initialize LIFF SDK v2.32.0 with timeout guard so external browsers never stall
     try {
       const lockRes = await fetch("./env.lock.json");
       const lockCfg = lockRes.ok ? await lockRes.json() : null;
       const targetLiffId = (lockCfg && lockCfg.allowedLiffId) || "2013071924-KZTXndl9";
       if (window.liff && targetLiffId) {
-        await window.liff.init({ liffId: targetLiffId });
+        await Promise.race([
+          window.liff.init({ liffId: targetLiffId }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("LIFF init timeout")), 3500))
+        ]);
         document.getElementById("liff-mode-label").textContent =
           window.liff.isInClient() ? "LINE WebView · Connected" : "External Browser · Connected";
       }
     } catch (err) {
-      document.getElementById("liff-mode-label").textContent = "Preview Mode · Local Ready";
-    }
-
-    renderAll();
-    if (requestedTab && ["story", "stops", "cohort", "more"].includes(requestedTab)) {
-      switchTab(requestedTab);
+      document.getElementById("liff-mode-label").textContent = "Browser Preview · Ready";
     }
   }
 
