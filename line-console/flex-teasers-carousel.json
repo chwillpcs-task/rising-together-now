@@ -1,0 +1,85 @@
+{
+  "type": "flex",
+  "altText": "Coming Episodes Preview — Rising Together Now",
+  "contents": {
+    "type": "carousel",
+    "contents": [
+      {
+        "type": "bubble",
+        "size": "kilo",
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "spacing": "xs",
+          "contents": [
+            {
+              "type": "text",
+              "text": "NEXT WEEK · EP-02",
+              "weight": "bold",
+              "size": "xxs",
+              "color": "#C98A2C"
+            },
+            {
+              "type": "text",
+              "text": "Coffee, Vinyl & Shared Tables",
+              "weight": "bold",
+              "size": "sm",
+              "wrap": true,
+              "color": "#1B365D"
+            },
+            {
+              "type": "text",
+              "text": "Two family-run Fussa shops along the stamp route.",
+              "size": "xs",
+              "color": "#5A6573",
+              "wrap": true
+            }
+          ]
+        },
+        "action": {
+          "type": "uri",
+          "label": "Coming Up",
+          "uri": "https://liff.line.me/2013071924-KZTXndl9/?ep=ep-01&tab=more"
+        }
+      },
+      {
+        "type": "bubble",
+        "size": "kilo",
+        "body": {
+          "type": "box",
+          "layout": "vertical",
+          "spacing": "xs",
+          "contents": [
+            {
+              "type": "text",
+              "text": "FIGHT WEEK · EP-03",
+              "weight": "bold",
+              "size": "xxs",
+              "color": "#C98A2C"
+            },
+            {
+              "type": "text",
+              "text": "Old Temples & Tokyo Towers",
+              "weight": "bold",
+              "size": "sm",
+              "wrap": true,
+              "color": "#1B365D"
+            },
+            {
+              "type": "text",
+              "text": "Following Lenda from Fussa to Jan 24 fight night.",
+              "size": "xs",
+              "color": "#5A6573",
+              "wrap": true
+            }
+          ]
+        },
+        "action": {
+          "type": "uri",
+          "label": "Coming Up",
+          "uri": "https://liff.line.me/2013071924-KZTXndl9/?ep=ep-01&tab=more"
+        }
+      }
+    ]
+  }
+}
