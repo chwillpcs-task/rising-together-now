@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "rising-together-now",
+  "liffId": "2013071924-KZTXndl9",
+  "liffSdk": "2.32.0",
+  "currentEpisode": "ep-01",
+  "streamLinkUrl": null,
+  "streamButtonLabelEn": "Watch Lenda Live · Jan 24",
+  "streamButtonLabelJa": "レンダ選手 1/24 試合をライブ観戦",
+  "archiveEpisodes": [],
+  "comingTeasers": [
+    {
+      "episodeId": "ep-02",
+      "releaseLabel": "Next Week · EP-02",
+      "titleEn": "Coffee, Vinyl & Shared Tables in Fussa",
+      "titleJa": "福生のコーヒーとレコード、共有される食卓",
+      "subtitleEn": "Two family-run Fussa shops along the stamp route.",
+      "subtitleJa": "スタンプルート沿いの2つの地域店舗を訪ねます。"
+    },
+    {
+      "episodeId": "ep-03",
+      "releaseLabel": "Fight Week · EP-03",
+      "titleEn": "Old Temples & Tokyo Towers",
+      "titleJa": "歴史ある寺社と東京の高層ビル群",
+      "subtitleEn": "Following Lenda from Fussa to Jan 24 fight night.",
+      "subtitleJa": "福生から1月24日の東京決戦へレンダ選手を追います。"
+    }
+  ]
+}
