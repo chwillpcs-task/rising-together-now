@@ -900,6 +900,10 @@
     if (next >= 0) {
       userState.beatIndex = next;
       if (userState.beatIndex === 2 && episodeData.episodeId === "ep-01") popSticker("ファイト! · Go Lenda!");
+      if (episodeData.episodeId === "ep-holiday") {
+        const holidayToast = (episodeData.beats[userState.beatIndex] || {}).stickerToast;
+        if (holidayToast) popSticker(holidayToast);
+      }
       saveLocalState();
       renderStory();
     }
