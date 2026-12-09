@@ -49,7 +49,8 @@
       "copyEn": "Inside Ringside Fitness Gym, led by former Japanese Lightweight Champion Rick Yoshimura, beginners, youth as young as six, and fighters like Lenda train under one roof—turning neighbors into genuine friends.",
       "copyJa": "元日本ライト級王者リック吉村氏が率いるリングサイド・フィットネスジムでは、6歳の子どもから初心者、レンダ選手までが同じ屋根の下で練習し、世代や国籍を超えて友情を育んでいます。",
       "muteCueEn": "[Visual Cue: Diagonal sunbeams across the canvas ring; sparring partners trading combinations inside Ringside Gym.]",
-      "muteCueJa": "[視覚キュー: リングに差し込む夕陽の光と、スパーリングで技を交わす練習生たち]"
+      "muteCueJa": "[視覚キュー: リングに差し込む夕陽の光と、スパーリングで技を交わす練習生たち]",
+      "art": "./img/ep01-gym.webp"
     },
     {
       "beatNumber": 3,
@@ -62,7 +63,8 @@
       "copyEn": "On Sunday, January 24, 2027, Ringside fighter Lenda fights in Tokyo. Whether you're cheering ringside or watching via Rick's upcoming stream link from Fussa, join the supporter cohort to back Lenda together.",
       "copyJa": "2027年1月24日（日）、リングサイドジムのレンダ選手が東京のリングに挑みます。会場で応援する方も、福生から配信で見守る方も、地域の応援コホートに参加して声援を届けましょう。",
       "muteCueEn": "[Visual Cue: Tokyo skyline behind arena glass; spotlights beaming down onto the Jan 24 ring.]",
-      "muteCueJa": "[視覚キュー: アリーナの窓越しに見える東京の高層ビル群と、1月24日のリングを照らすスポットライト]"
+      "muteCueJa": "[視覚キュー: アリーナの窓越しに見える東京の高層ビル群と、1月24日のリングを照らすスポットライト]",
+      "art": "./img/ep01-arena.webp"
     },
     {
       "beatNumber": 4,
