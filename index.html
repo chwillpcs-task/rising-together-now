@@ -219,6 +219,25 @@
     width: 100%;
     display: block;
   }
+
+  /* Holiday beat micro-motion: subtle 6-8s breathing + drift layers. Holiday only. */
+  .beat-art-wrap { position: relative; overflow: hidden; }
+  .beat-art-wrap .beat-art-img { animation: rt-breathe 7s ease-in-out infinite; will-change: transform; }
+  .beat-art-wrap .art-drift { position: absolute; inset: 0; pointer-events: none; display: none; }
+  .beat-art-wrap.motion-steam .art-drift { display: block; background: radial-gradient(ellipse 40% 22% at 50% 88%, rgba(255,255,255,0.28), transparent 70%); animation: rt-steam-rise 7s ease-in-out infinite; }
+  .beat-art-wrap.motion-snow .art-drift { display: block; background-image: radial-gradient(circle 2px, rgba(255,255,255,0.85) 98%, transparent), radial-gradient(circle 1.5px, rgba(255,255,255,0.6) 98%, transparent); background-size: 72px 72px, 48px 48px; background-position: 0 0, 24px 36px; animation: rt-snow-fall 8s linear infinite; }
+  .beat-art-wrap.motion-drizzle .art-drift { display: block; background: repeating-linear-gradient(115deg, rgba(255,255,255,0.14) 0 2px, transparent 2px 14px); animation: rt-drizzle-fall 6s linear infinite; }
+  .beat-art-wrap.motion-fog .art-drift { display: block; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent); animation: rt-fog-drift 8s ease-in-out infinite; }
+  .beat-art-wrap.motion-glow .beat-art-img { animation: rt-breathe 7s ease-in-out infinite, rt-glow 8s ease-in-out infinite; }
+  @keyframes rt-breathe { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.02) translateY(-2px); } }
+  @keyframes rt-steam-rise { 0% { transform: translateY(10px); opacity: 0; } 35% { opacity: 0.8; } 100% { transform: translateY(-34px); opacity: 0; } }
+  @keyframes rt-snow-fall { from { background-position: 0 -72px, 24px -36px; } to { background-position: 18px 240px, 42px 276px; } }
+  @keyframes rt-drizzle-fall { from { background-position: 0 -60px; } to { background-position: -30px 200px; } }
+  @keyframes rt-fog-drift { 0%, 100% { transform: translateX(-12%); opacity: 0.7; } 50% { transform: translateX(12%); opacity: 1; } }
+  @keyframes rt-glow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.06); } }
+  @media (prefers-reduced-motion: reduce) {
+    .beat-art-wrap .beat-art-img, .beat-art-wrap .art-drift { animation: none !important; }
+  }
   .map-video {
     width: 100%;
     display: block;
@@ -941,8 +960,12 @@
       `<div class="beat-pip ${i < userState.beatIndex ? "done" : i === userState.beatIndex ? "current" : ""}"></div>`
     ).join("");
     document.getElementById("truth-badge").textContent = isJa ? beat.truthLabelJa : beat.truthLabelEn;
+    const isHoliday = episodeData.episodeId === "ep-holiday";
+    const motionCls = isHoliday && beat.motion ? beat.motion.split(" ").map(m => `motion-${m}`).join(" ") : "";
     const art = beat.art
-      ? `<img class="beat-art-img" src="${beat.art}" alt="">`
+      ? (isHoliday
+          ? `<div class="beat-art-wrap ${motionCls}"><img class="beat-art-img" src="${beat.art}" alt=""><div class="art-drift"></div></div>`
+          : `<img class="beat-art-img" src="${beat.art}" alt="">`)
       : (SCENES[beat.sceneKey] || SCENES.beat1Street);
     const cue = isJa ? beat.muteCueJa : beat.muteCueEn;
     document.getElementById("art-stage").innerHTML = `${art}<div class="mute-cue">${cue}</div>`;
