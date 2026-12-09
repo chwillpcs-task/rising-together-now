@@ -77,7 +77,8 @@
       "copyEn": "Visit Ringside Gym and two neighboring Fussa shops to collect digital stamps on your device—and check into the January 24 supporter cohort to help unlock sponsor-backed community and youth sports funds.",
       "copyJa": "リングサイドジムと福生の2つの協力店を訪れてデジタルスタンプを集め、1月24日の応援コホートに参加してスポンサー提供の地域コミュニティ・ユース支援基金をアンロックしましょう。",
       "muteCueEn": "[Visual Cue: Interactive Fussa walking trail connecting Ringside Gym, local stops, and the Jan 24 cohort.]",
-      "muteCueJa": "[視覚キュー: リングサイドジムと福生の協力店、1月24日応援コホートをつなぐルートマップ]"
+      "muteCueJa": "[視覚キュー: リングサイドジムと福生の協力店、1月24日応援コホートをつなぐルートマップ]",
+      "art": "./img/ep01-map.webp"
     }
   ],
   "stops": [
