@@ -908,6 +908,7 @@
   function replayStory() {
     userState.beatIndex = 0;
     saveLocalState();
+    if (episodeData.episodeId === "ep-01") showOpening();
     renderStory();
   }
 
