@@ -199,6 +199,35 @@
   }
   body.audio-muted .mute-cue { display: block; }
 
+  /* Staged additions: episode hero, opening video, beat photos, stops map video */
+  .episode-hero { margin-bottom: 12px; }
+  .episode-hero img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    border: 2px solid #16202e;
+  }
+  .opening-wrap { margin-bottom: 12px; }
+  .opening-wrap video {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    border: 2px solid #16202e;
+    background: #162238;
+  }
+  .beat-art-img {
+    width: 100%;
+    display: block;
+  }
+  .map-video {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    border: 2px solid #16202e;
+    background: #162238;
+    margin-bottom: 8px;
+  }
+
   .beat-title {
     font-size: 16px;
     font-weight: 800;
@@ -382,6 +411,15 @@
 
     <!-- TAB 1: STORY -->
     <section id="tab-story">
+      <!-- Episode 01 opening video: plays before beat 1 (ep-01 only; hidden for ep-holiday) -->
+      <div class="opening-wrap" id="opening-wrap">
+        <video id="opening-video" src="./media/ep01-opening.mp4" poster="./img/ep01-poster.webp" muted playsinline autoplay preload="metadata" controls></video>
+        <button class="st-btn" id="btn-skip-opening" onclick="skipOpening()" style="margin-top:6px; width:100%;">Skip opening ↓</button>
+      </div>
+      <!-- Episode hero cover (ep-01 only; hidden for ep-holiday) -->
+      <div class="episode-hero" id="episode-hero">
+        <img src="./img/ep01-poster.webp" alt="Rising Together Now — Episode 01, Fussa, Back Lenda" />
+      </div>
       <div class="beat-progress" id="beat-pips"></div>
       <div class="truth-banner" id="truth-badge"></div>
       <div class="art-stage" id="art-stage"></div>
@@ -399,6 +437,11 @@
     <section id="tab-stops" style="display:none;">
       <h3 style="margin:0 0 4px; font-size:15px; color:var(--navy);">Fussa Neighborhood Story Stops</h3>
       <p style="margin:0 0 10px; font-size:12px; color:var(--ink-muted);">Stamps save directly on your phone—no registration or personal info required.</p>
+      <!-- Animated stamp-route map (ep-01 only; hidden for ep-holiday) -->
+      <div id="stops-map-wrap">
+        <video class="map-video" id="map-video" src="./media/fussa-map.mp4" muted loop playsinline autoplay preload="metadata" controls></video>
+        <p style="margin:0 0 10px; font-size:12px; color:var(--ink-muted);">Walk the route: train on its own tracks, three stops along the way.</p>
+      </div>
       <div id="stops-list"></div>
     </section>
 
@@ -525,6 +568,24 @@
       <rect x="24" y="24" width="140" height="96" rx="4" fill="#ffe9b8" stroke="#111722" stroke-width="2"/>
       <rect x="20" y="138" width="360" height="64" rx="6" fill="#b87a3d" stroke="#111722" stroke-width="2"/>
       <text x="200" y="172" text-anchor="middle" font-size="12" font-weight="900" fill="#fff8ee">EPISODE 02 · FUSSA TABLES & VINYL</text>
+    </svg>`,
+    // Staged placeholder scene for the holiday episode (ep-holiday).
+    // Simple warm SVG only — pending real holiday art. No game titles or characters.
+    holidayWarm: `<svg viewBox="0 0 400 220" width="100%" height="220" style="display:block;">
+      <defs><linearGradient id="hwSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b365d"/><stop offset="60%" stop-color="#7a4a6e"/><stop offset="100%" stop-color="#e8a34c"/></linearGradient></defs>
+      <rect width="400" height="220" fill="url(#hwSky)"/>
+      <circle cx="330" cy="42" r="22" fill="#fff2c2" opacity="0.95"/>
+      <g fill="#ffffff" opacity="0.9">
+        <circle cx="40" cy="30" r="2.5"/><circle cx="120" cy="60" r="2"/><circle cx="200" cy="26" r="2.5"/><circle cx="280" cy="80" r="2"/><circle cx="360" cy="120" r="2.5"/><circle cx="80" cy="110" r="2"/><circle cx="160" cy="140" r="2"/>
+      </g>
+      <g>
+        <rect x="30" y="130" width="90" height="60" fill="#2b2118"/><rect x="44" y="146" width="18" height="22" fill="#ffd97d"/><rect x="72" y="146" width="18" height="22" fill="#ffd97d"/>
+        <rect x="150" y="120" width="100" height="70" fill="#33241a"/><rect x="166" y="138" width="20" height="24" fill="#ffd97d"/><rect x="196" y="138" width="20" height="24" fill="#ffd97d"/><rect x="226" y="138" width="12" height="24" fill="#ffd97d"/>
+        <rect x="280" y="135" width="80" height="55" fill="#2b2118"/><rect x="294" y="150" width="16" height="20" fill="#ffd97d"/><rect x="322" y="150" width="16" height="20" fill="#ffd97d"/>
+      </g>
+      <polygon points="200,150 178,190 222,190" fill="#1e4d2b"/>
+      <rect x="196" y="188" width="8" height="10" fill="#5a3a22"/>
+      <text x="200" y="212" text-anchor="middle" font-size="11" font-weight="900" fill="#fff8ee">HOLIDAY SPECIAL · CHRISTMAS 2026</text>
     </svg>`
   };
 
@@ -535,6 +596,16 @@
     streamLinkUrl: null,
     streamButtonLabelEn: "Watch Lenda Live · Jan 24",
     streamButtonLabelJa: "レンダ選手 1/24 試合をライブ観戦",
+    archiveEpisodes: [
+      {
+        episodeId: "ep-holiday",
+        releaseLabel: "Christmas 2026 Special",
+        titleEn: "Kuromasu no Sei Naru Yoru (The Holy Night of Black Fog)",
+        titleJa: "黒霧の聖なる夜 — クリスマス・キャロル",
+        subtitleEn: "An imagined Christmas story in eight beats, from Shinjuku 3-Chome to Christmas morning.",
+        subtitleJa: "新宿3丁目からクリスマスの朝へ、想像のクリスマスストーリー全8話。"
+      }
+    ],
     comingTeasers: [
       {
         episodeId: "ep-02",
@@ -656,6 +727,68 @@
     localStorage.setItem("rt_now_v1_state", JSON.stringify(userState));
   }
 
+  // Trademarked game/character names that appear inside the holiday story
+  // copy itself (not just engineStyle). Replaced with generic words at load
+  // so no trademarked title or character name ever renders on the page.
+  // ep-holiday.json itself is left unchanged.
+  const HOLIDAY_NAME_SWAPS = [
+    ["Crazy Taxi ghost", "ghost taxi"],
+    ["Space Harrier", "arcade space-shooter"],
+    ["Crazy Taxi", "ghost taxi"],
+    ["Ryo-style ", ""],
+    ["スペースハリアー", "宇宙船"],
+    ["クレイジータクシー", "タクシー"],
+  ];
+  function scrubHolidayNames(text) {
+    let out = text || "";
+    HOLIDAY_NAME_SWAPS.forEach(([from, to]) => { out = out.split(from).join(to); });
+    return out;
+  }
+
+  // Staged: normalize episode JSONs whose beats use a different field shape
+  // (ep-holiday uses headline/body/locationCard). Maps them onto the fields
+  // renderStory() reads. engineStyle is DELIBERATELY never rendered: it
+  // names trademarked game titles/characters, which stay out of the page.
+  function normalizeEpisode(ep) {
+    if (!ep || !Array.isArray(ep.beats)) return ep;
+    ep.beats.forEach(b => {
+      if (b.headlineEn && !b.titleEn) {
+        b.titleEn = b.headlineEn;
+        b.titleJa = b.headlineJa || b.headlineEn;
+        b.copyEn = scrubHolidayNames(b.bodyEn || "");
+        b.copyJa = scrubHolidayNames(b.bodyJa || b.bodyEn || "");
+        b.truthLabelEn = b.locationCard || "HOLIDAY SPECIAL · CHRISTMAS 2026";
+        b.truthLabelJa = b.locationCard || "ホリデースペシャル · クリスマス 2026";
+        b.muteCueEn = "[Visual Cue: A warm, snowy Shinjuku street at Christmas — an imagined story, not a real place.]";
+        b.muteCueJa = "[視覚キュー: 雪の新宿の通り、クリスマスの灯り — 想像の風景です]";
+        b.sceneKey = "holidayWarm";
+      }
+    });
+    return ep;
+  }
+
+  // Staged: episode 01 opening video controls (ep-01 only)
+  let openingDismissed = false;
+  function skipOpening() {
+    openingDismissed = true;
+    const wrap = document.getElementById("opening-wrap");
+    if (wrap) wrap.style.display = "none";
+    const vid = document.getElementById("opening-video");
+    if (vid) vid.pause();
+  }
+  function showOpening() {
+    openingDismissed = false;
+    const wrap = document.getElementById("opening-wrap");
+    if (!wrap) return;
+    wrap.style.display = "block";
+    const vid = document.getElementById("opening-video");
+    if (vid) {
+      vid.currentTime = 0;
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+  }
+
   function popSticker(label) {
     const toast = document.getElementById("sticker-toast");
     document.getElementById("sticker-toast-svg").innerHTML = `
@@ -694,8 +827,14 @@
       if (eRes.ok) {
         const fetchedEp = await eRes.json();
         if (fetchedEp && Array.isArray(fetchedEp.beats) && fetchedEp.beats.length > 0) {
-          episodeData = fetchedEp;
+          episodeData = normalizeEpisode(fetchedEp);
         }
+      }
+      // Opening video is episode 01 only
+      if (episodeData.episodeId === "ep-holiday") {
+        skipOpening();
+      } else if (!openingDismissed) {
+        showOpening();
       }
       renderAll();
     } catch (e) {
@@ -750,13 +889,17 @@
   function stepBeat(delta) {
     const next = userState.beatIndex + delta;
     if (next >= episodeData.beats.length) {
+      if (episodeData.episodeId === "ep-holiday") {
+        replayStory();
+        return;
+      }
       popSticker("おつかれさま! · Nice!");
       switchTab("stops");
       return;
     }
     if (next >= 0) {
       userState.beatIndex = next;
-      if (userState.beatIndex === 2) popSticker("ファイト! · Go Lenda!");
+      if (userState.beatIndex === 2 && episodeData.episodeId === "ep-01") popSticker("ファイト! · Go Lenda!");
       saveLocalState();
       renderStory();
     }
@@ -793,15 +936,20 @@
       `<div class="beat-pip ${i < userState.beatIndex ? "done" : i === userState.beatIndex ? "current" : ""}"></div>`
     ).join("");
     document.getElementById("truth-badge").textContent = isJa ? beat.truthLabelJa : beat.truthLabelEn;
-    const svg = SCENES[beat.sceneKey] || SCENES.beat1Street;
+    const art = beat.art
+      ? `<img class="beat-art-img" src="${beat.art}" alt="">`
+      : (SCENES[beat.sceneKey] || SCENES.beat1Street);
     const cue = isJa ? beat.muteCueJa : beat.muteCueEn;
-    document.getElementById("art-stage").innerHTML = `${svg}<div class="mute-cue">${cue}</div>`;
+    document.getElementById("art-stage").innerHTML = `${art}<div class="mute-cue">${cue}</div>`;
     document.getElementById("beat-title").textContent = isJa ? beat.titleJa : beat.titleEn;
     document.getElementById("beat-copy").textContent = isJa ? beat.copyJa : beat.copyEn;
     document.getElementById("btn-prev").disabled = userState.beatIndex === 0;
+    const isLastBeat = userState.beatIndex === episodeData.beats.length - 1;
+    const isHolidayEp = episodeData.episodeId === "ep-holiday";
     document.getElementById("btn-next").textContent =
-      userState.beatIndex === episodeData.beats.length - 1
-        ? (isJa ? "次へ：地域の店へ →" : "Next: Fussa Stops →")
+      isLastBeat
+        ? (isHolidayEp ? (isJa ? "もう一度見る ↺" : "Replay the story ↺")
+                       : (isJa ? "次へ：地域の店へ →" : "Next: Fussa Stops →"))
         : (isJa ? "次の場面 →" : "Next Beat →");
   }
 
@@ -811,6 +959,12 @@
     document.getElementById("btn-ja").classList.toggle("active", isJa);
     document.body.classList.toggle("audio-muted", userState.muted);
     document.getElementById("btn-mute").classList.toggle("active", userState.muted);
+
+    // Staged: ep-01-only blocks (hero poster, stops map video) hide for ep-holiday
+    const isHolidayEp = episodeData.episodeId === "ep-holiday";
+    document.getElementById("episode-hero").style.display = isHolidayEp ? "none" : "block";
+    document.getElementById("stops-map-wrap").style.display = isHolidayEp ? "none" : "block";
+    document.getElementById("env-status-sub").textContent = isHolidayEp ? "Shinjuku · Christmas Special" : "Fussa · Chuo Ome Line";
 
     // Live Stream Banner
     const streamBanner = document.getElementById("live-stream-banner");
@@ -876,6 +1030,10 @@
       </div>
     `).join("");
   }
+
+  // Staged: hide the opening automatically when it finishes playing
+  const openingVideoEl = document.getElementById("opening-video");
+  if (openingVideoEl) openingVideoEl.addEventListener("ended", skipOpening);
 
   initApp();
 </script>
