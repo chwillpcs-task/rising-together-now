@@ -175,6 +175,22 @@
   .beat-pip.done { background: var(--line-green); }
   .beat-pip.current { background: var(--navy); }
 
+  /* 12-segment holiday: LINE chat breaks and cards */
+  .line-wrap { background: #f4f6f8; border-radius: 12px; padding: 14px 12px; }
+  .line-bubble { max-width: 82%; padding: 9px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; margin-bottom: 8px; }
+  .line-bubble.left { background: #fff; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; margin-right: auto; color: var(--ink); }
+  .line-bubble.right { background: var(--line-green); color: #fff; border-bottom-right-radius: 4px; margin-left: auto; }
+  .line-read { font-size: 10.5px; color: var(--ink-muted); text-align: right; margin: -4px 2px 8px; }
+  .line-stickers { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+  .line-stickers img { width: 76px; height: 76px; }
+  .line-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 14px; text-align: center; }
+  .line-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+  .line-card p { margin: 0 0 12px; font-size: 13px; color: var(--ink-muted); }
+  .line-card .line-stickers { justify-content: center; }
+  .line-card.memory { background: #fdf6ec; border-color: #e8d5b5; }
+  .line-card.closing { background: var(--line-green-soft); border-color: var(--line-green); }
+  .line-action { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--line-green); color: #fff; font-weight: 700; font-size: 13.5px; border: none; cursor: pointer; }
+
   .art-stage {
     border-radius: 12px;
     overflow: hidden;
@@ -731,6 +747,9 @@
 
   let manifestData = FALLBACK_MANIFEST;
   let episodeData = FALLBACK_EP01;
+  // Sticker pack registry (id -> file), loaded best-effort in initApp.
+  // Renders fall back to the svg/<id>.svg convention until it arrives.
+  let stickerFileMap = null;
 
   // Device-first local state (0 bytes personal data sent to server)
   let userState = JSON.parse(localStorage.getItem("rt_now_v1_state") || "null") || {
@@ -764,12 +783,23 @@
     return out;
   }
 
-  // Staged: normalize episode JSONs whose beats use a different field shape
-  // (ep-holiday uses headline/body/locationCard). Maps them onto the fields
-  // renderStory() reads. engineStyle is DELIBERATELY never rendered: it
-  // names trademarked game titles/characters, which stay out of the page.
+  // 12-segment holiday: episodes whose story is a segments array (stills +
+  // LINE breaks) instead of beats. Sets episodeId from id so the existing
+  // ep-holiday checks keep working. First load of the segment shape resets
+  // saved progress to the start, since the old beat positions no longer exist.
   function normalizeEpisode(ep) {
-    if (!ep || !Array.isArray(ep.beats)) return ep;
+    if (!ep) return ep;
+    if (Array.isArray(ep.segments) && ep.segments.length > 0) {
+      ep.episodeId = ep.id || ep.episodeId || "ep-holiday";
+      if (userState.epVersion !== "segments-v1") {
+        userState.beatIndex = 0;
+        userState.epVersion = "segments-v1";
+        saveLocalState();
+      }
+      if (userState.beatIndex >= ep.segments.length) userState.beatIndex = 0;
+      return ep;
+    }
+    if (!Array.isArray(ep.beats)) return ep;
     ep.beats.forEach(b => {
       if (b.headlineEn && !b.titleEn) {
         b.titleEn = b.headlineEn;
@@ -808,6 +838,19 @@
     }
   }
 
+  // Sticker images for LINE segments. Resolves an id through the pack registry
+  // when loaded; otherwise falls back to the svg/<id>.svg convention. An id
+  // the registry does not know renders nothing, never a broken image.
+  function stickerImg(id) {
+    if (stickerFileMap && !stickerFileMap[id]) return "";
+    const file = (stickerFileMap && stickerFileMap[id]) || ("svg/" + id + ".svg");
+    return `<img src="./stickers/${file}" alt="">`;
+  }
+  function stickerRow(ids) {
+    const imgs = (ids || []).map(id => stickerImg(id)).filter(Boolean).join("");
+    return imgs ? `<div class="line-stickers">${imgs}</div>` : "";
+  }
+
   function popSticker(label) {
     const toast = document.getElementById("sticker-toast");
     document.getElementById("sticker-toast-svg").innerHTML = `
@@ -842,10 +885,22 @@
         if (fetchedManifest && typeof fetchedManifest === "object") manifestData = fetchedManifest;
       }
       const targetEp = requestedEp || manifestData.currentEpisode || "ep-01";
+      // Sticker pack registry (best effort): LINE segments resolve sticker ids
+      // through it; until it loads, the svg/<id>.svg convention is used.
+      try {
+        const sRes = await fetch("./stickers/sticker-pack-christmas-2026.json", { cache: "no-store" });
+        if (sRes.ok) {
+          const pack = await sRes.json();
+          stickerFileMap = {};
+          (pack.stickers || []).forEach(s => { stickerFileMap[s.id] = s.file; });
+        }
+      } catch (e) { /* sticker paths fall back to the convention */ }
       const eRes = await fetch(`./episodes/${targetEp}.json`, { cache: "no-store" });
       if (eRes.ok) {
         const fetchedEp = await eRes.json();
-        if (fetchedEp && Array.isArray(fetchedEp.beats) && fetchedEp.beats.length > 0) {
+        const hasBeats = fetchedEp && Array.isArray(fetchedEp.beats) && fetchedEp.beats.length > 0;
+        const hasSegments = fetchedEp && Array.isArray(fetchedEp.segments) && fetchedEp.segments.length > 0;
+        if (hasBeats || hasSegments) {
           episodeData = normalizeEpisode(fetchedEp);
         }
       }
@@ -905,9 +960,14 @@
     });
   }
 
+  function storyLength() {
+    if (Array.isArray(episodeData.segments)) return episodeData.segments.length;
+    return (episodeData.beats || []).length;
+  }
+
   function stepBeat(delta) {
     const next = userState.beatIndex + delta;
-    if (next >= episodeData.beats.length) {
+    if (next >= storyLength()) {
       if (episodeData.episodeId === "ep-holiday") {
         replayStory();
         return;
@@ -919,7 +979,7 @@
     if (next >= 0) {
       userState.beatIndex = next;
       if (userState.beatIndex === 2 && episodeData.episodeId === "ep-01") popSticker("ファイト! · Go Renda!");
-      if (episodeData.episodeId === "ep-holiday") {
+      if (episodeData.episodeId === "ep-holiday" && Array.isArray(episodeData.beats)) {
         const holidayToast = (episodeData.beats[userState.beatIndex] || {}).stickerToast;
         if (holidayToast) popSticker(holidayToast);
       }
@@ -953,7 +1013,60 @@
     }
   }
 
+  // 12-segment holiday renderer: stills and LINE breaks in one sequence.
+  // Titles and captions are English-only in the drop-in JSON (no Japanese
+  // fields were supplied); Japanese copy needs the tester before it is added.
+  const SEGMENT_ACT_LABELS = {
+    "act-1-cold": "ACT I · COLD",
+    "act-2-past": "ACT II · CHRISTMAS PAST",
+    "act-3-present-future": "ACT III · CHRISTMAS PRESENT",
+    "act-4-celebration": "ACT IV · CELEBRATION"
+  };
+  function renderSegment() {
+    const isJa = userState.lang === "ja";
+    const segs = episodeData.segments;
+    const seg = segs[userState.beatIndex] || segs[0];
+    document.getElementById("beat-pips").innerHTML = segs.map((_, i) =>
+      `<div class="beat-pip ${i < userState.beatIndex ? "done" : i === userState.beatIndex ? "current" : ""}"></div>`
+    ).join("");
+    document.getElementById("truth-badge").textContent = SEGMENT_ACT_LABELS[seg.act] || "CHRISTMAS 2026";
+    const stage = document.getElementById("art-stage");
+    let title = "", copy = "";
+    if (seg.type === "still") {
+      stage.innerHTML = `<div class="beat-art-wrap"><img class="beat-art-img" src="./${seg.image}" alt=""><div class="art-drift"></div></div>`;
+      title = seg.title || "";
+      copy = seg.caption || "";
+    } else if (seg.type === "line-chat") {
+      const bubbles = (seg.messages || []).map(m =>
+        `<div class="line-bubble ${m.side === "right" ? "right" : "left"}">${m.text}</div>`
+        + (m.status ? `<div class="line-read">${m.status}</div>` : "")
+      ).join("");
+      stage.innerHTML = `<div class="line-wrap">${bubbles}${stickerRow(seg.stickers)}</div>`;
+      title = "LINE";
+      copy = "";
+    } else if (seg.type === "line-half-card") {
+      stage.innerHTML = `<div class="line-wrap"><div class="line-card"><h3>${seg.cardTitle || ""}</h3><button class="line-action" onclick="stepBeat(1)">${seg.actionLabel || "Next →"}</button>${stickerRow(seg.stickers)}</div></div>`;
+      title = seg.cardTitle || "";
+      copy = "";
+    } else if (seg.type === "line-memory-card") {
+      stage.innerHTML = `<div class="line-wrap"><div class="line-card memory"><h3>${seg.caption || ""}</h3>${stickerRow(seg.stickers)}</div></div>`;
+      title = seg.caption || "";
+      copy = "";
+    } else if (seg.type === "line-closing-card") {
+      stage.innerHTML = `<div class="line-wrap"><div class="line-card closing"><h3>${seg.headline || ""}</h3><p>${seg.subline || ""}</p>${stickerRow(seg.stickers)}</div></div>`;
+      title = seg.headline || "";
+      copy = seg.subline || "";
+    }
+    document.getElementById("beat-title").textContent = title;
+    document.getElementById("beat-copy").textContent = copy;
+    document.getElementById("btn-prev").disabled = userState.beatIndex === 0;
+    const isLast = userState.beatIndex === segs.length - 1;
+    document.getElementById("btn-next").textContent =
+      isLast ? (isJa ? "もう一度見る ↺" : "Replay the story ↺") : (isJa ? "次の場面 →" : "Next Beat →");
+  }
+
   function renderStory() {
+    if (Array.isArray(episodeData.segments)) { renderSegment(); return; }
     const isJa = userState.lang === "ja";
     const beat = episodeData.beats[userState.beatIndex] || episodeData.beats[0];
     document.getElementById("beat-pips").innerHTML = episodeData.beats.map((_, i) =>
