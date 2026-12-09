@@ -10,6 +10,9 @@
   "archiveEpisodes": [
     {
       "episodeId": "ep-holiday",
+      "path": "episodes/ep-holiday.json",
+      "badge": "CHRISTMAS 2026",
+      "active": true,
       "releaseLabel": "Christmas 2026 Special",
       "titleEn": "Kuromasu no Sei Naru Yoru (The Holy Night of Black Fog)",
       "titleJa": "黒霧の聖なる夜 — クリスマス・キャロル",
