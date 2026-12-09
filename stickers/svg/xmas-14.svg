@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <path d="M120 22 C132 22 142 32 142 44 L138 52 L102 52 L98 44 C98 32 108 22 120 22 Z" fill="#C99A2E" stroke="#8A6D1F" stroke-width="2"/>
+  <circle cx="120" cy="48" r="6" fill="#C99A2E" stroke="#8A6D1F" stroke-width="2"/>
+  <path d="M120 42 C120 30 128 20 140 16 M120 42 C120 30 112 20 100 16" stroke="#C99A2E" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M196 40 C184 40 176 50 176 62 C176 74 184 84 196 84 C190 74 187 68 187 62 C187 56 190 46 196 40 Z" fill="#F2D492" stroke="#C99A2E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="216,26 218,32 224,34 218,36 216,42 214,36 208,34 214,32" fill="#F2D492"/>
+  <circle cx="120" cy="140" r="76" fill="#E8B84B" stroke="#C99A2E" stroke-width="3"/>
+  <circle cx="120" cy="140" r="62" fill="#FDF6EC" stroke="#1E242B" stroke-width="3"/>
+  <g stroke="#1E242B" stroke-width="3" stroke-linecap="round">
+    <line x1="120" y1="84" x2="120" y2="92"/>
+    <line x1="120" y1="188" x2="120" y2="196"/>
+    <line x1="64" y1="140" x2="72" y2="140"/>
+    <line x1="168" y1="140" x2="176" y2="140"/>
+  </g>
+  <line x1="120" y1="140" x2="100" y2="158" stroke="#1E242B" stroke-width="5" stroke-linecap="round"/>
+  <line x1="120" y1="140" x2="120" y2="104" stroke="#1E242B" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="120" cy="140" r="6" fill="#B5503F"/>
+  <circle cx="52" cy="60" r="4" fill="#FFFFFF" stroke="#7D9BB5" stroke-width="1.5"/>
+  <circle cx="44" cy="120" r="3" fill="#FFFFFF" stroke="#7D9BB5" stroke-width="1.5"/>
+  <circle cx="60" cy="196" r="4" fill="#FFFFFF" stroke="#7D9BB5" stroke-width="1.5"/>
+  <circle cx="184" cy="196" r="4" fill="#FFFFFF" stroke="#7D9BB5" stroke-width="1.5"/>
+</svg>
