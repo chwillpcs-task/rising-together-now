@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <g stroke="#E8B84B" stroke-width="4" stroke-linecap="round">
+    <line x1="120" y1="18" x2="120" y2="34"/>
+    <line x1="120" y1="206" x2="120" y2="222"/>
+    <line x1="18" y1="120" x2="34" y2="120"/>
+    <line x1="206" y1="120" x2="222" y2="120"/>
+    <line x1="48" y1="48" x2="60" y2="60"/>
+    <line x1="180" y1="180" x2="192" y2="192"/>
+    <line x1="192" y1="48" x2="180" y2="60"/>
+    <line x1="60" y1="180" x2="48" y2="192"/>
+  </g>
+  <polygon points="120,52 128,72 149,74 133,87 138,108 120,97 102,108 107,87 91,74 112,72" fill="#E8B84B" stroke="#C99A2E" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="52,84 57,96 70,98 60,106 63,119 52,112 41,119 44,106 34,98 47,96" fill="#E8B84B" stroke="#C99A2E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="188,84 193,96 206,98 196,106 199,119 188,112 177,119 180,106 170,98 183,96" fill="#E8B84B" stroke="#C99A2E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="72,158 76,168 87,170 79,177 81,188 72,182 63,188 65,177 57,170 68,168" fill="#E8B84B" stroke="#C99A2E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="168,158 172,168 183,170 175,177 177,188 168,182 159,188 161,177 153,170 164,168" fill="#E8B84B" stroke="#C99A2E" stroke-width="2" stroke-linejoin="round"/>
+  <g stroke="#7D9BB5" stroke-width="4" stroke-linecap="round">
+    <line x1="120" y1="128" x2="120" y2="152"/>
+    <line x1="110" y1="134" x2="130" y2="146"/>
+    <line x1="130" y1="134" x2="110" y2="146"/>
+  </g>
+  <circle cx="120" cy="140" r="5" fill="#7D9BB5"/>
+</svg>
