@@ -1,6 +1,6 @@
 {
   "type": "flex",
-  "altText": "Episode 01: Where the Bell Brings Neighbors Together — Ringside Gym & Lenda (Jan 24, 2027)",
+  "altText": "Episode 01: Where the Bell Brings Neighbors Together — Ringside Gym & Renda (Jan 24, 2027)",
   "contents": {
     "type": "bubble",
     "size": "mega",
@@ -38,7 +38,7 @@
         },
         {
           "type": "text",
-          "text": "Step inside Ringside Fitness Gym in Fussa—where neighbors train side by side as Lenda prepares for his Sunday, January 24, 2027 Tokyo bout.",
+          "text": "Step inside Ringside Fitness Gym in Fussa—where neighbors train side by side as Renda prepares for his Sunday, January 24, 2027 Tokyo bout.",
           "size": "sm",
           "color": "#5A6573",
           "wrap": true
@@ -67,7 +67,7 @@
           "height": "sm",
           "action": {
             "type": "uri",
-            "label": "Join Lenda Jan 24 Cohort",
+            "label": "Join Renda Jan 24 Cohort",
             "uri": "https://liff.line.me/2013071924-KZTXndl9/?ep=ep-01&tab=cohort"
           }
         }
