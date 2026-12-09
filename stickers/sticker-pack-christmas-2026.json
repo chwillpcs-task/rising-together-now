@@ -1,1 +1,943 @@
-{"created":"2026-12-09","emojis":[{"char":"🎄","id":"emoji-tree","labelEn":"Christmas tree","labelJa":"クリスマスツリー","moods":["festive","cheerful"],"stickerId":"xmas26-tree"},{"char":"⛄","id":"emoji-snowman","labelEn":"Snowman","labelJa":"雪だるま","moods":["playful","cozy"],"stickerId":"xmas26-snowman"},{"char":"🏮","id":"emoji-lantern","labelEn":"Paper lantern","labelJa":"ちょうちん","moods":["warm","calm"],"stickerId":"xmas26-lantern"},{"char":"🌸","id":"emoji-plum","labelEn":"Plum blossom","labelJa":"梅の花","moods":["warm","grateful"],"stickerId":"xmas26-plum"},{"char":"🍙","id":"emoji-onigiri","labelEn":"Onigiri","labelJa":"おにぎり","moods":["cozy","playful"],"stickerId":"xmas26-onigiri"},{"char":"☕","id":"emoji-cocoa","labelEn":"Warm drink","labelJa":"あたたかい飲みもの","moods":["warm","cozy"],"stickerId":"xmas26-cocoa"},{"char":"🔔","id":"emoji-bell","labelEn":"Bell","labelJa":"ベル","moods":["festive","cheerful"],"stickerId":"xmas26-bell"},{"char":"⭐","id":"emoji-star","labelEn":"Star","labelJa":"星","moods":["cheerful","calm"],"stickerId":"xmas26-star"},{"char":"❄️","id":"emoji-snowflake","labelEn":"Snowflake","labelJa":"雪の結晶","moods":["calm","playful"],"stickerId":"xmas26-snowflake"},{"char":"🎁","id":"emoji-gift","labelEn":"Gift","labelJa":"プレゼント","moods":["festive","grateful"],"stickerId":"xmas26-gift"},{"char":"🕯️","id":"emoji-candle","labelEn":"Candle","labelJa":"キャンドル","moods":["warm","calm"],"stickerId":"xmas26-candle"},{"char":"🧤","id":"emoji-mitten","labelEn":"Mitten","labelJa":"ミトン","moods":["cozy","warm"],"stickerId":"xmas26-mitten"}],"howToUse":{"byId":"Fetch stickers/sticker-pack-christmas-2026.json, find the entry by id, then load its file path relative to the stickers/ folder.","byMood":"Filter stickers, messages and emojis by a mood id in their moods array (warm, cozy, festive, cheerful, calm, grateful, playful).","byMoodJa":"ムードタグ（warm / cozy / festive / cheerful / calm / grateful / playful）で、スタンプ・メッセージ・絵文字を絞り込めます。"},"messages":[{"id":"msg-merry","moods":["festive","cheerful"],"stickerId":"xmas26-tree","textEn":"Merry Christmas!","textJa":"メリークリスマス！"},{"id":"msg-cold","moods":["cozy","playful"],"stickerId":"xmas26-snowman","textEn":"Brrr, it's cold out there!","textJa":"さむいね〜"},{"id":"msg-warm","moods":["warm","cozy"],"stickerId":"xmas26-cocoa","textEn":"Stay warm!","textJa":"暖かくしてね"},{"id":"msg-holidays","moods":["festive","cheerful"],"stickerId":"xmas26-gift","textEn":"Happy holidays!","textJa":"よい休日を！"},{"id":"msg-fight","moods":["cheerful","playful"],"stickerId":"xmas26-star","textEn":"You got this!","textJa":"ファイト！"},{"id":"msg-cozy","moods":["warm","cozy"],"stickerId":"xmas26-candle","textEn":"Sending warmth your way","textJa":"ほっこり"},{"id":"msg-morning","moods":["cheerful","calm"],"stickerId":"xmas26-bell","textEn":"Good morning!","textJa":"おはよう！"},{"id":"msg-cheers","moods":["festive","grateful"],"stickerId":"xmas26-bell","textEn":"Cheers to the season!","textJa":"乾杯！良いお年を"},{"id":"msg-thanks","moods":["grateful","warm"],"stickerId":"xmas26-plum","textEn":"Thank you, always","textJa":"いつもありがとう"},{"id":"msg-snow","moods":["playful","festive"],"stickerId":"xmas26-snowflake","textEn":"Let it snow!","textJa":"雪がふってきた！"},{"id":"msg-snack","moods":["playful","cozy"],"stickerId":"xmas26-onigiri","textEn":"Onigiri break?","textJa":"おにぎり、どう？"},{"id":"msg-lantern","moods":["warm","calm"],"stickerId":"xmas26-lantern","textEn":"Lighting the way home","textJa":"灯りをともして"}],"moods":[{"id":"warm","labelEn":"Warm","labelJa":"あたたかい"},{"id":"cozy","labelEn":"Cozy","labelJa":"ほっこり"},{"id":"festive","labelEn":"Festive","labelJa":"お祝い"},{"id":"cheerful","labelEn":"Cheerful","labelJa":"元気"},{"id":"calm","labelEn":"Calm","labelJa":"おちついた"},{"id":"grateful","labelEn":"Grateful","labelJa":"ありがとう"},{"id":"playful","labelEn":"Playful","labelJa":"たのしい"}],"notesEn":"Original 2D flat vector stickers. Transparent backgrounds (no backdrop rect). Warm cedar / sage / tungsten / winter tones, zero neon, no copied characters or trademarks. Pull a sticker by its id, or filter stickers, messages and emojis by a mood tag.","notesJa":"オリジナルのフラットな2Dベクタースタンプ。背景は透明。暖かい杉・セージ・タングステン・冬の色合い。IDまたはムードタグで検索できます。","packId":"christmas-2026-flat","palette":{"cedar":"#8A5A3B","cream":"#FDF6EC","ink":"#1E242B","lightSage":"#A8BFA0","mutedRed":"#B5503F","paleGold":"#F2D492","sage":"#7D9B76","tungsten":"#E8B84B","winterSlate":"#7D9BB5"},"stickers":[{"file":"svg/xmas26-tree.svg","id":"xmas26-tree","labelEn":"Christmas Tree","labelJa":"クリスマスツリー","moods":["festive","cheerful"]},{"file":"svg/xmas26-snowman.svg","id":"xmas26-snowman","labelEn":"Snowman","labelJa":"雪だるま","moods":["playful","cozy"]},{"file":"svg/xmas26-lantern.svg","id":"xmas26-lantern","labelEn":"Paper Lantern","labelJa":"ちょうちん","moods":["warm","calm"]},{"file":"svg/xmas26-plum.svg","id":"xmas26-plum","labelEn":"Plum Blossom","labelJa":"梅の花","moods":["warm","grateful"]},{"file":"svg/xmas26-onigiri.svg","id":"xmas26-onigiri","labelEn":"Onigiri","labelJa":"おにぎり","moods":["cozy","playful"]},{"file":"svg/xmas26-cocoa.svg","id":"xmas26-cocoa","labelEn":"Warm Cocoa","labelJa":"ホットココア","moods":["warm","cozy"]},{"file":"svg/xmas26-bell.svg","id":"xmas26-bell","labelEn":"Bell","labelJa":"ベル","moods":["festive","cheerful"]},{"file":"svg/xmas26-star.svg","id":"xmas26-star","labelEn":"Star","labelJa":"星","moods":["cheerful","calm"]},{"file":"svg/xmas26-snowflake.svg","id":"xmas26-snowflake","labelEn":"Snowflake","labelJa":"雪の結晶","moods":["calm","playful"]},{"file":"svg/xmas26-gift.svg","id":"xmas26-gift","labelEn":"Gift","labelJa":"プレゼント","moods":["festive","grateful"]},{"file":"svg/xmas26-candle.svg","id":"xmas26-candle","labelEn":"Candle","labelJa":"キャンドル","moods":["warm","calm"]},{"file":"svg/xmas26-mitten.svg","id":"xmas26-mitten","labelEn":"Mitten","labelJa":"ミトン","moods":["cozy","warm"]}],"titleEn":"Christmas & Everyday LINE Stickers","titleJa":"クリスマス & 日常 LINE スタンプ","version":"1.0"}
+{
+  "created": "2026-12-09",
+  "emojis": [
+    {
+      "char": "🎄",
+      "id": "emoji-tree",
+      "labelEn": "Christmas tree",
+      "labelJa": "クリスマスツリー",
+      "moods": [
+        "festive",
+        "cheerful"
+      ],
+      "stickerId": "xmas26-tree"
+    },
+    {
+      "char": "⛄",
+      "id": "emoji-snowman",
+      "labelEn": "Snowman",
+      "labelJa": "雪だるま",
+      "moods": [
+        "playful",
+        "cozy"
+      ],
+      "stickerId": "xmas26-snowman"
+    },
+    {
+      "char": "🏮",
+      "id": "emoji-lantern",
+      "labelEn": "Paper lantern",
+      "labelJa": "ちょうちん",
+      "moods": [
+        "warm",
+        "calm"
+      ],
+      "stickerId": "xmas26-lantern"
+    },
+    {
+      "char": "🌸",
+      "id": "emoji-plum",
+      "labelEn": "Plum blossom",
+      "labelJa": "梅の花",
+      "moods": [
+        "warm",
+        "grateful"
+      ],
+      "stickerId": "xmas26-plum"
+    },
+    {
+      "char": "🍙",
+      "id": "emoji-onigiri",
+      "labelEn": "Onigiri",
+      "labelJa": "おにぎり",
+      "moods": [
+        "cozy",
+        "playful"
+      ],
+      "stickerId": "xmas26-onigiri"
+    },
+    {
+      "char": "☕",
+      "id": "emoji-cocoa",
+      "labelEn": "Warm drink",
+      "labelJa": "あたたかい飲みもの",
+      "moods": [
+        "warm",
+        "cozy"
+      ],
+      "stickerId": "xmas26-cocoa"
+    },
+    {
+      "char": "🔔",
+      "id": "emoji-bell",
+      "labelEn": "Bell",
+      "labelJa": "ベル",
+      "moods": [
+        "festive",
+        "cheerful"
+      ],
+      "stickerId": "xmas26-bell"
+    },
+    {
+      "char": "⭐",
+      "id": "emoji-star",
+      "labelEn": "Star",
+      "labelJa": "星",
+      "moods": [
+        "cheerful",
+        "calm"
+      ],
+      "stickerId": "xmas26-star"
+    },
+    {
+      "char": "❄️",
+      "id": "emoji-snowflake",
+      "labelEn": "Snowflake",
+      "labelJa": "雪の結晶",
+      "moods": [
+        "calm",
+        "playful"
+      ],
+      "stickerId": "xmas26-snowflake"
+    },
+    {
+      "char": "🎁",
+      "id": "emoji-gift",
+      "labelEn": "Gift",
+      "labelJa": "プレゼント",
+      "moods": [
+        "festive",
+        "grateful"
+      ],
+      "stickerId": "xmas26-gift"
+    },
+    {
+      "char": "🕯️",
+      "id": "emoji-candle",
+      "labelEn": "Candle",
+      "labelJa": "キャンドル",
+      "moods": [
+        "warm",
+        "calm"
+      ],
+      "stickerId": "xmas26-candle"
+    },
+    {
+      "char": "🧤",
+      "id": "emoji-mitten",
+      "labelEn": "Mitten",
+      "labelJa": "ミトン",
+      "moods": [
+        "cozy",
+        "warm"
+      ],
+      "stickerId": "xmas26-mitten"
+    },
+    {
+      "char": "🍵",
+      "id": "emoji-xmas-01",
+      "labelEn": "Teacup",
+      "labelJa": "湯のみ",
+      "moods": [
+        "festive"
+      ],
+      "stickerId": "xmas-01"
+    },
+    {
+      "char": "🧣",
+      "id": "emoji-xmas-02",
+      "labelEn": "Scarf",
+      "labelJa": "マフラー",
+      "moods": [
+        "chilly"
+      ],
+      "stickerId": "xmas-02"
+    },
+    {
+      "char": "🏮",
+      "id": "emoji-xmas-03",
+      "labelEn": "Paper lantern",
+      "labelJa": "ちょうちん",
+      "moods": [
+        "cozy"
+      ],
+      "stickerId": "xmas-03"
+    },
+    {
+      "char": "🔔",
+      "id": "emoji-xmas-04",
+      "labelEn": "Bell",
+      "labelJa": "ベル",
+      "moods": [
+        "cheerful"
+      ],
+      "stickerId": "xmas-04"
+    },
+    {
+      "char": "👍",
+      "id": "emoji-xmas-05",
+      "labelEn": "Thumbs up",
+      "labelJa": "いいね",
+      "moods": [
+        "encouraging"
+      ],
+      "stickerId": "xmas-05"
+    },
+    {
+      "char": "🕯️",
+      "id": "emoji-xmas-06",
+      "labelEn": "Candle",
+      "labelJa": "キャンドル",
+      "moods": [
+        "calm"
+      ],
+      "stickerId": "xmas-06"
+    },
+    {
+      "char": "🌅",
+      "id": "emoji-xmas-07",
+      "labelEn": "Sunrise",
+      "labelJa": "朝日",
+      "moods": [
+        "morning"
+      ],
+      "stickerId": "xmas-07"
+    },
+    {
+      "char": "🥂",
+      "id": "emoji-xmas-08",
+      "labelEn": "Clinking glasses",
+      "labelJa": "乾杯",
+      "moods": [
+        "celebrate"
+      ],
+      "stickerId": "xmas-08"
+    },
+    {
+      "char": "🎁",
+      "id": "emoji-xmas-09",
+      "labelEn": "Gift",
+      "labelJa": "プレゼント",
+      "moods": [
+        "grateful"
+      ],
+      "stickerId": "xmas-09"
+    },
+    {
+      "char": "🥾",
+      "id": "emoji-xmas-10",
+      "labelEn": "Boots",
+      "labelJa": "ブーツ",
+      "moods": [
+        "on-the-way"
+      ],
+      "stickerId": "xmas-10"
+    },
+    {
+      "char": "🍢",
+      "id": "emoji-xmas-11",
+      "labelEn": "Skewer",
+      "labelJa": "串焼き",
+      "moods": [
+        "hungry"
+      ],
+      "stickerId": "xmas-11"
+    },
+    {
+      "char": "🌙",
+      "id": "emoji-xmas-12",
+      "labelEn": "Crescent moon",
+      "labelJa": "三日月",
+      "moods": [
+        "sleepy"
+      ],
+      "stickerId": "xmas-12"
+    },
+    {
+      "char": "🌟",
+      "id": "emoji-xmas-13",
+      "labelEn": "Shooting star",
+      "labelJa": "流れ星",
+      "moods": [
+        "delighted"
+      ],
+      "stickerId": "xmas-13"
+    },
+    {
+      "char": "⌚",
+      "id": "emoji-xmas-14",
+      "labelEn": "Watch",
+      "labelJa": "時計",
+      "moods": [
+        "checking-in"
+      ],
+      "stickerId": "xmas-14"
+    },
+    {
+      "char": "🪑",
+      "id": "emoji-xmas-15",
+      "labelEn": "Bench",
+      "labelJa": "ベンチ",
+      "moods": [
+        "peaceful"
+      ],
+      "stickerId": "xmas-15"
+    },
+    {
+      "char": "⭕",
+      "id": "emoji-xmas-16",
+      "labelEn": "Circle mark",
+      "labelJa": "まる",
+      "moods": [
+        "all-good"
+      ],
+      "stickerId": "xmas-16"
+    }
+  ],
+  "howToUse": {
+    "byId": "Fetch stickers/sticker-pack-christmas-2026.json, find the entry by id, then load its file path relative to the stickers/ folder.",
+    "byMood": "Filter stickers, messages and emojis by a mood id in their moods array (warm, cozy, festive, cheerful, calm, grateful, playful).",
+    "byMoodJa": "ムードタグ（warm / cozy / festive / cheerful / calm / grateful / playful）で、スタンプ・メッセージ・絵文字を絞り込めます。"
+  },
+  "messages": [
+    {
+      "id": "msg-merry",
+      "moods": [
+        "festive",
+        "cheerful"
+      ],
+      "stickerId": "xmas26-tree",
+      "textEn": "Merry Christmas!",
+      "textJa": "メリークリスマス！"
+    },
+    {
+      "id": "msg-cold",
+      "moods": [
+        "cozy",
+        "playful"
+      ],
+      "stickerId": "xmas26-snowman",
+      "textEn": "Brrr, it's cold out there!",
+      "textJa": "さむいね〜"
+    },
+    {
+      "id": "msg-warm",
+      "moods": [
+        "warm",
+        "cozy"
+      ],
+      "stickerId": "xmas26-cocoa",
+      "textEn": "Stay warm!",
+      "textJa": "暖かくしてね"
+    },
+    {
+      "id": "msg-holidays",
+      "moods": [
+        "festive",
+        "cheerful"
+      ],
+      "stickerId": "xmas26-gift",
+      "textEn": "Happy holidays!",
+      "textJa": "よい休日を！"
+    },
+    {
+      "id": "msg-fight",
+      "moods": [
+        "cheerful",
+        "playful"
+      ],
+      "stickerId": "xmas26-star",
+      "textEn": "You got this!",
+      "textJa": "ファイト！"
+    },
+    {
+      "id": "msg-cozy",
+      "moods": [
+        "warm",
+        "cozy"
+      ],
+      "stickerId": "xmas26-candle",
+      "textEn": "Sending warmth your way",
+      "textJa": "ほっこり"
+    },
+    {
+      "id": "msg-morning",
+      "moods": [
+        "cheerful",
+        "calm"
+      ],
+      "stickerId": "xmas26-bell",
+      "textEn": "Good morning!",
+      "textJa": "おはよう！"
+    },
+    {
+      "id": "msg-cheers",
+      "moods": [
+        "festive",
+        "grateful"
+      ],
+      "stickerId": "xmas26-bell",
+      "textEn": "Cheers to the season!",
+      "textJa": "乾杯！良いお年を"
+    },
+    {
+      "id": "msg-thanks",
+      "moods": [
+        "grateful",
+        "warm"
+      ],
+      "stickerId": "xmas26-plum",
+      "textEn": "Thank you, always",
+      "textJa": "いつもありがとう"
+    },
+    {
+      "id": "msg-snow",
+      "moods": [
+        "playful",
+        "festive"
+      ],
+      "stickerId": "xmas26-snowflake",
+      "textEn": "Let it snow!",
+      "textJa": "雪がふってきた！"
+    },
+    {
+      "id": "msg-snack",
+      "moods": [
+        "playful",
+        "cozy"
+      ],
+      "stickerId": "xmas26-onigiri",
+      "textEn": "Onigiri break?",
+      "textJa": "おにぎり、どう？"
+    },
+    {
+      "id": "msg-lantern",
+      "moods": [
+        "warm",
+        "calm"
+      ],
+      "stickerId": "xmas26-lantern",
+      "textEn": "Lighting the way home",
+      "textJa": "灯りをともして"
+    },
+    {
+      "id": "msg-xmas-01",
+      "moods": [
+        "festive"
+      ],
+      "stickerId": "xmas-01",
+      "textEn": "Merry Christmas!",
+      "textJa": "メリークリスマス！"
+    },
+    {
+      "id": "msg-xmas-02",
+      "moods": [
+        "chilly"
+      ],
+      "stickerId": "xmas-02",
+      "textEn": "Brrr, it's freezing!",
+      "textJa": "さむいね〜！"
+    },
+    {
+      "id": "msg-xmas-03",
+      "moods": [
+        "cozy"
+      ],
+      "stickerId": "xmas-03",
+      "textEn": "Stay warm tonight",
+      "textJa": "暖かくしてね"
+    },
+    {
+      "id": "msg-xmas-04",
+      "moods": [
+        "cheerful"
+      ],
+      "stickerId": "xmas-04",
+      "textEn": "Happy Holidays!",
+      "textJa": "よい休日を！"
+    },
+    {
+      "id": "msg-xmas-05",
+      "moods": [
+        "encouraging"
+      ],
+      "stickerId": "xmas-05",
+      "textEn": "You got this!",
+      "textJa": "ファイト！"
+    },
+    {
+      "id": "msg-xmas-06",
+      "moods": [
+        "calm"
+      ],
+      "stickerId": "xmas-06",
+      "textEn": "Sending warmth",
+      "textJa": "ほっこりしよう"
+    },
+    {
+      "id": "msg-xmas-07",
+      "moods": [
+        "morning"
+      ],
+      "stickerId": "xmas-07",
+      "textEn": "Good morning!",
+      "textJa": "おはよう！"
+    },
+    {
+      "id": "msg-xmas-08",
+      "moods": [
+        "celebrate"
+      ],
+      "stickerId": "xmas-08",
+      "textEn": "Cheers to the season!",
+      "textJa": "乾杯！良いお年を"
+    },
+    {
+      "id": "msg-xmas-09",
+      "moods": [
+        "grateful"
+      ],
+      "stickerId": "xmas-09",
+      "textEn": "Thank you so much!",
+      "textJa": "ありがとう！"
+    },
+    {
+      "id": "msg-xmas-10",
+      "moods": [
+        "on-the-way"
+      ],
+      "stickerId": "xmas-10",
+      "textEn": "Heading out now!",
+      "textJa": "今向かってるよ！"
+    },
+    {
+      "id": "msg-xmas-11",
+      "moods": [
+        "hungry"
+      ],
+      "stickerId": "xmas-11",
+      "textEn": "Time to eat!",
+      "textJa": "ごはんにしよう！"
+    },
+    {
+      "id": "msg-xmas-12",
+      "moods": [
+        "sleepy"
+      ],
+      "stickerId": "xmas-12",
+      "textEn": "Goodnight & rest well",
+      "textJa": "おやすみなさい"
+    },
+    {
+      "id": "msg-xmas-13",
+      "moods": [
+        "delighted"
+      ],
+      "stickerId": "xmas-13",
+      "textEn": "Awesome!",
+      "textJa": "最高だね！"
+    },
+    {
+      "id": "msg-xmas-14",
+      "moods": [
+        "checking-in"
+      ],
+      "stickerId": "xmas-14",
+      "textEn": "How's your evening?",
+      "textJa": "どんな感じ？"
+    },
+    {
+      "id": "msg-xmas-15",
+      "moods": [
+        "peaceful"
+      ],
+      "stickerId": "xmas-15",
+      "textEn": "Take a breather",
+      "textJa": "ひと休みしよう"
+    },
+    {
+      "id": "msg-xmas-16",
+      "moods": [
+        "all-good"
+      ],
+      "stickerId": "xmas-16",
+      "textEn": "All good here!",
+      "textJa": "大丈夫だよ！"
+    }
+  ],
+  "moods": [
+    {
+      "id": "warm",
+      "labelEn": "Warm",
+      "labelJa": "あたたかい"
+    },
+    {
+      "id": "cozy",
+      "labelEn": "Cozy",
+      "labelJa": "ほっこり"
+    },
+    {
+      "id": "festive",
+      "labelEn": "Festive",
+      "labelJa": "お祝い"
+    },
+    {
+      "id": "cheerful",
+      "labelEn": "Cheerful",
+      "labelJa": "元気"
+    },
+    {
+      "id": "calm",
+      "labelEn": "Calm",
+      "labelJa": "おちついた"
+    },
+    {
+      "id": "grateful",
+      "labelEn": "Grateful",
+      "labelJa": "ありがとう"
+    },
+    {
+      "id": "playful",
+      "labelEn": "Playful",
+      "labelJa": "たのしい"
+    },
+    {
+      "id": "chilly",
+      "labelEn": "Chilly",
+      "labelJa": "さむい"
+    },
+    {
+      "id": "encouraging",
+      "labelEn": "Encouraging",
+      "labelJa": "がんばれ"
+    },
+    {
+      "id": "morning",
+      "labelEn": "Morning",
+      "labelJa": "あさ"
+    },
+    {
+      "id": "celebrate",
+      "labelEn": "Celebrate",
+      "labelJa": "乾杯"
+    },
+    {
+      "id": "on-the-way",
+      "labelEn": "On the way",
+      "labelJa": "向かってる"
+    },
+    {
+      "id": "hungry",
+      "labelEn": "Hungry",
+      "labelJa": "おなかすいた"
+    },
+    {
+      "id": "sleepy",
+      "labelEn": "Sleepy",
+      "labelJa": "ねむい"
+    },
+    {
+      "id": "delighted",
+      "labelEn": "Delighted",
+      "labelJa": "最高"
+    },
+    {
+      "id": "checking-in",
+      "labelEn": "Checking in",
+      "labelJa": "どうしてる？"
+    },
+    {
+      "id": "peaceful",
+      "labelEn": "Peaceful",
+      "labelJa": "ひとやすみ"
+    },
+    {
+      "id": "all-good",
+      "labelEn": "All good",
+      "labelJa": "大丈夫"
+    }
+  ],
+  "notesEn": "Original 2D flat vector stickers. Transparent backgrounds (no backdrop rect). Warm cedar / sage / tungsten / winter tones, zero neon, no copied characters or trademarks. Pull a sticker by its id, or filter stickers, messages and emojis by a mood tag. Each sticker must read on its own, without its label.",
+  "notesJa": "オリジナルのフラットな2Dベクタースタンプ。背景は透明。暖かい杉・セージ・タングステン・冬の色合い。IDまたはムードタグで検索できます。 それぞれのスタンプは、ラベルがなくても意味が伝わること。",
+  "packId": "christmas-2026-flat",
+  "palette": {
+    "cedar": "#8A5A3B",
+    "cream": "#FDF6EC",
+    "ink": "#1E242B",
+    "lightSage": "#A8BFA0",
+    "mutedRed": "#B5503F",
+    "paleGold": "#F2D492",
+    "sage": "#7D9B76",
+    "tungsten": "#E8B84B",
+    "winterSlate": "#7D9BB5"
+  },
+  "stickers": [
+    {
+      "file": "svg/xmas26-tree.svg",
+      "id": "xmas26-tree",
+      "labelEn": "Christmas Tree",
+      "labelJa": "クリスマスツリー",
+      "moods": [
+        "festive",
+        "cheerful"
+      ]
+    },
+    {
+      "file": "svg/xmas26-snowman.svg",
+      "id": "xmas26-snowman",
+      "labelEn": "Snowman",
+      "labelJa": "雪だるま",
+      "moods": [
+        "playful",
+        "cozy"
+      ]
+    },
+    {
+      "file": "svg/xmas26-lantern.svg",
+      "id": "xmas26-lantern",
+      "labelEn": "Paper Lantern",
+      "labelJa": "ちょうちん",
+      "moods": [
+        "warm",
+        "calm"
+      ]
+    },
+    {
+      "file": "svg/xmas26-plum.svg",
+      "id": "xmas26-plum",
+      "labelEn": "Plum Blossom",
+      "labelJa": "梅の花",
+      "moods": [
+        "warm",
+        "grateful"
+      ]
+    },
+    {
+      "file": "svg/xmas26-onigiri.svg",
+      "id": "xmas26-onigiri",
+      "labelEn": "Onigiri",
+      "labelJa": "おにぎり",
+      "moods": [
+        "cozy",
+        "playful"
+      ]
+    },
+    {
+      "file": "svg/xmas26-cocoa.svg",
+      "id": "xmas26-cocoa",
+      "labelEn": "Warm Cocoa",
+      "labelJa": "ホットココア",
+      "moods": [
+        "warm",
+        "cozy"
+      ]
+    },
+    {
+      "file": "svg/xmas26-bell.svg",
+      "id": "xmas26-bell",
+      "labelEn": "Bell",
+      "labelJa": "ベル",
+      "moods": [
+        "festive",
+        "cheerful"
+      ]
+    },
+    {
+      "file": "svg/xmas26-star.svg",
+      "id": "xmas26-star",
+      "labelEn": "Star",
+      "labelJa": "星",
+      "moods": [
+        "cheerful",
+        "calm"
+      ]
+    },
+    {
+      "file": "svg/xmas26-snowflake.svg",
+      "id": "xmas26-snowflake",
+      "labelEn": "Snowflake",
+      "labelJa": "雪の結晶",
+      "moods": [
+        "calm",
+        "playful"
+      ]
+    },
+    {
+      "file": "svg/xmas26-gift.svg",
+      "id": "xmas26-gift",
+      "labelEn": "Gift",
+      "labelJa": "プレゼント",
+      "moods": [
+        "festive",
+        "grateful"
+      ]
+    },
+    {
+      "file": "svg/xmas26-candle.svg",
+      "id": "xmas26-candle",
+      "labelEn": "Candle",
+      "labelJa": "キャンドル",
+      "moods": [
+        "warm",
+        "calm"
+      ]
+    },
+    {
+      "file": "svg/xmas26-mitten.svg",
+      "id": "xmas26-mitten",
+      "labelEn": "Mitten",
+      "labelJa": "ミトン",
+      "moods": [
+        "cozy",
+        "warm"
+      ]
+    },
+    {
+      "file": "svg/xmas-01.svg",
+      "id": "xmas-01",
+      "labelEn": "Cocoa Mug",
+      "labelJa": "ホットココア",
+      "moods": [
+        "festive"
+      ]
+    },
+    {
+      "file": "svg/xmas-02.svg",
+      "id": "xmas-02",
+      "labelEn": "Scarf & Mittens",
+      "labelJa": "マフラーとミトン",
+      "moods": [
+        "chilly"
+      ]
+    },
+    {
+      "file": "svg/xmas-03.svg",
+      "id": "xmas-03",
+      "labelEn": "Wooden Lantern",
+      "labelJa": "木のちょうちん",
+      "moods": [
+        "cozy"
+      ]
+    },
+    {
+      "file": "svg/xmas-04.svg",
+      "id": "xmas-04",
+      "labelEn": "Holiday Bell",
+      "labelJa": "ホリデーベル",
+      "moods": [
+        "cheerful"
+      ]
+    },
+    {
+      "file": "svg/xmas-05.svg",
+      "id": "xmas-05",
+      "labelEn": "Thumbs-Up Mitten",
+      "labelJa": "がんばれミトン",
+      "moods": [
+        "encouraging"
+      ]
+    },
+    {
+      "file": "svg/xmas-06.svg",
+      "id": "xmas-06",
+      "labelEn": "Beeswax Candle",
+      "labelJa": "みつろうキャンドル",
+      "moods": [
+        "calm"
+      ]
+    },
+    {
+      "file": "svg/xmas-07.svg",
+      "id": "xmas-07",
+      "labelEn": "Winter Sunrise",
+      "labelJa": "冬の朝日",
+      "moods": [
+        "morning"
+      ]
+    },
+    {
+      "file": "svg/xmas-08.svg",
+      "id": "xmas-08",
+      "labelEn": "Clinking Cups",
+      "labelJa": "乾杯カップ",
+      "moods": [
+        "celebrate"
+      ]
+    },
+    {
+      "file": "svg/xmas-09.svg",
+      "id": "xmas-09",
+      "labelEn": "Kraft Gift",
+      "labelJa": "クラフトギフト",
+      "moods": [
+        "grateful"
+      ]
+    },
+    {
+      "file": "svg/xmas-10.svg",
+      "id": "xmas-10",
+      "labelEn": "Winter Boots",
+      "labelJa": "冬のブーツ",
+      "moods": [
+        "on-the-way"
+      ]
+    },
+    {
+      "file": "svg/xmas-11.svg",
+      "id": "xmas-11",
+      "labelEn": "Food Bag & Skewer",
+      "labelJa": "ほかほか袋",
+      "moods": [
+        "hungry"
+      ]
+    },
+    {
+      "file": "svg/xmas-12.svg",
+      "id": "xmas-12",
+      "labelEn": "Moon & Quilt",
+      "labelJa": "月とふとん",
+      "moods": [
+        "sleepy"
+      ]
+    },
+    {
+      "file": "svg/xmas-13.svg",
+      "id": "xmas-13",
+      "labelEn": "Star Burst",
+      "labelJa": "星のきらめき",
+      "moods": [
+        "delighted"
+      ]
+    },
+    {
+      "file": "svg/xmas-14.svg",
+      "id": "xmas-14",
+      "labelEn": "Pocket Watch",
+      "labelJa": "懐中時計",
+      "moods": [
+        "checking-in"
+      ]
+    },
+    {
+      "file": "svg/xmas-15.svg",
+      "id": "xmas-15",
+      "labelEn": "Bench & Lamp",
+      "labelJa": "ベンチと街灯",
+      "moods": [
+        "peaceful"
+      ]
+    },
+    {
+      "file": "svg/xmas-16.svg",
+      "id": "xmas-16",
+      "labelEn": "Hanko Check",
+      "labelJa": "はんこチェック",
+      "moods": [
+        "all-good"
+      ]
+    }
+  ],
+  "titleEn": "Christmas & Everyday LINE Stickers",
+  "titleJa": "クリスマス & 日常 LINE スタンプ",
+  "version": "1.0"
+}
