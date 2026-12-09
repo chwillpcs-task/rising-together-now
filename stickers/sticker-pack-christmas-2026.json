@@ -292,6 +292,79 @@
         "all-good"
       ],
       "stickerId": "xmas-16"
+    },
+    {
+      "char": "🥶",
+      "id": "emoji-puppy-cold-sigh",
+      "labelEn": "Cold face",
+      "labelJa": "さむい顔",
+      "moods": [
+        "chilly"
+      ],
+      "stickerId": "puppy-cold-sigh"
+    },
+    {
+      "char": "🐶",
+      "id": "emoji-puppy-head-tilt",
+      "labelEn": "Dog face",
+      "labelJa": "犬の顔",
+      "moods": [
+        "curious"
+      ],
+      "stickerId": "puppy-head-tilt"
+    },
+    {
+      "char": "☕",
+      "id": "emoji-puppy-warm-mug",
+      "labelEn": "Warm mug",
+      "labelJa": "あたたかいマグ",
+      "moods": [
+        "warm",
+        "cozy"
+      ],
+      "stickerId": "puppy-warm-mug"
+    },
+    {
+      "char": "👀",
+      "id": "emoji-puppy-quiet-lookup",
+      "labelEn": "Looking up",
+      "labelJa": "見上げる",
+      "moods": [
+        "quiet"
+      ],
+      "stickerId": "puppy-quiet-lookup"
+    },
+    {
+      "char": "👋",
+      "id": "emoji-puppy-scarf-wave",
+      "labelEn": "Waving",
+      "labelJa": "手をふる",
+      "moods": [
+        "chilly",
+        "cheerful"
+      ],
+      "stickerId": "puppy-scarf-wave"
+    },
+    {
+      "char": "🍰",
+      "id": "emoji-puppy-cake-box",
+      "labelEn": "Cake",
+      "labelJa": "ケーキ",
+      "moods": [
+        "celebrate"
+      ],
+      "stickerId": "puppy-cake-box"
+    },
+    {
+      "char": "💛",
+      "id": "emoji-puppy-kindness-wave",
+      "labelEn": "Kind heart",
+      "labelJa": "やさしい心",
+      "moods": [
+        "grateful",
+        "warm"
+      ],
+      "stickerId": "puppy-kindness-wave"
     }
   ],
   "howToUse": {
@@ -563,6 +636,72 @@
       "stickerId": "xmas-16",
       "textEn": "All good here!",
       "textJa": "大丈夫だよ！"
+    },
+    {
+      "id": "msg-puppy-cold-sigh",
+      "moods": [
+        "chilly"
+      ],
+      "stickerId": "puppy-cold-sigh",
+      "textEn": "Brrr… so cold.",
+      "textJa": "さむいね〜…"
+    },
+    {
+      "id": "msg-puppy-head-tilt",
+      "moods": [
+        "curious"
+      ],
+      "stickerId": "puppy-head-tilt",
+      "textEn": "Hmm? What was that?",
+      "textJa": "ん？なんだろう？"
+    },
+    {
+      "id": "msg-puppy-warm-mug",
+      "moods": [
+        "warm",
+        "cozy"
+      ],
+      "stickerId": "puppy-warm-mug",
+      "textEn": "Warm hands, warm heart.",
+      "textJa": "手も心もあたたかい"
+    },
+    {
+      "id": "msg-puppy-quiet-lookup",
+      "moods": [
+        "quiet"
+      ],
+      "stickerId": "puppy-quiet-lookup",
+      "textEn": "Still here. Still listening.",
+      "textJa": "ここにいるよ。聞いてるよ。"
+    },
+    {
+      "id": "msg-puppy-scarf-wave",
+      "moods": [
+        "chilly",
+        "cheerful"
+      ],
+      "stickerId": "puppy-scarf-wave",
+      "textEn": "See you soon — stay warm!",
+      "textJa": "またね！暖かくしてね"
+    },
+    {
+      "id": "msg-puppy-cake-box",
+      "moods": [
+        "celebrate"
+      ],
+      "stickerId": "puppy-cake-box",
+      "textEn": "Brought you something sweet.",
+      "textJa": "甘いもの、持ってきたよ"
+    },
+    {
+      "id": "msg-puppy-kindness-wave",
+      "moods": [
+        "grateful",
+        "warm"
+      ],
+      "stickerId": "puppy-kindness-wave",
+      "textEn": "This one's for you.",
+      "textJa": "これは君の分だよ"
     }
   ],
   "moods": [
@@ -655,6 +794,16 @@
       "id": "all-good",
       "labelEn": "All good",
       "labelJa": "大丈夫"
+    },
+    {
+      "id": "curious",
+      "labelEn": "Curious",
+      "labelJa": "気になる"
+    },
+    {
+      "id": "quiet",
+      "labelEn": "Quiet",
+      "labelJa": "しずか"
     }
   ],
   "notesEn": "Original 2D flat vector stickers. Transparent backgrounds (no backdrop rect). Warm cedar / sage / tungsten / winter tones, zero neon, no copied characters or trademarks. Pull a sticker by its id, or filter stickers, messages and emojis by a mood tag. Each sticker must read on its own, without its label.",
@@ -935,9 +1084,75 @@
       "moods": [
         "all-good"
       ]
+    },
+    {
+      "file": "svg/puppy-cold-sigh.svg",
+      "id": "puppy-cold-sigh",
+      "labelEn": "Cold Sigh",
+      "labelJa": "さむいため息",
+      "moods": [
+        "chilly"
+      ]
+    },
+    {
+      "file": "svg/puppy-head-tilt.svg",
+      "id": "puppy-head-tilt",
+      "labelEn": "Curious Tilt",
+      "labelJa": "首をかしげる",
+      "moods": [
+        "curious"
+      ]
+    },
+    {
+      "file": "svg/puppy-warm-mug.svg",
+      "id": "puppy-warm-mug",
+      "labelEn": "Warm Mug",
+      "labelJa": "あたたかいマグ",
+      "moods": [
+        "warm",
+        "cozy"
+      ]
+    },
+    {
+      "file": "svg/puppy-quiet-lookup.svg",
+      "id": "puppy-quiet-lookup",
+      "labelEn": "Quiet Look Up",
+      "labelJa": "見上げる",
+      "moods": [
+        "quiet"
+      ]
+    },
+    {
+      "file": "svg/puppy-scarf-wave.svg",
+      "id": "puppy-scarf-wave",
+      "labelEn": "Scarf Wave",
+      "labelJa": "マフラーでバイバイ",
+      "moods": [
+        "chilly",
+        "cheerful"
+      ]
+    },
+    {
+      "file": "svg/puppy-cake-box.svg",
+      "id": "puppy-cake-box",
+      "labelEn": "Cake Box",
+      "labelJa": "ケーキの箱",
+      "moods": [
+        "celebrate"
+      ]
+    },
+    {
+      "file": "svg/puppy-kindness-wave.svg",
+      "id": "puppy-kindness-wave",
+      "labelEn": "Kindness Wave",
+      "labelJa": "やさしいおすそわけ",
+      "moods": [
+        "grateful",
+        "warm"
+      ]
     }
   ],
   "titleEn": "Christmas & Everyday LINE Stickers",
   "titleJa": "クリスマス & 日常 LINE スタンプ",
-  "version": "1.0"
+  "version": "1.1"
 }
