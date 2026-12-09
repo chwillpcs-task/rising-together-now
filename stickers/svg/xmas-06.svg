@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <path d="M92 44 Q86 58 96 66 M148 44 Q142 58 152 66" stroke="#7D9BB5" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="120" cy="206" rx="76" ry="13" fill="#8A5A3B"/>
+  <ellipse cx="120" cy="202" rx="76" ry="13" fill="#A9714B" stroke="#8A5A3B" stroke-width="2"/>
+  <rect x="94" y="104" width="52" height="94" rx="10" fill="#E8B84B" stroke="#C99A2E" stroke-width="3"/>
+  <path d="M94 118 Q106 108 120 114 Q134 108 146 118 L146 104 L94 104 Z" fill="#F2D492"/>
+  <line x1="120" y1="92" x2="120" y2="104" stroke="#1E242B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M120 34 C131 52 138 61 138 74 C138 87 130 94 120 94 C110 94 102 87 102 74 C102 61 109 52 120 34 Z" fill="#E8B84B" stroke="#C99A2E" stroke-width="2"/>
+  <path d="M120 62 C126 70 129 75 129 81 C129 88 125 92 120 92 C115 92 111 88 111 81 C111 75 114 70 120 62 Z" fill="#F2D492"/>
+  <path d="M108 132 Q120 140 132 132" stroke="#C99A2E" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M108 152 Q120 160 132 152" stroke="#C99A2E" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <polygon points="188,84 191,92 199,95 191,98 188,106 185,98 177,95 185,92" fill="#F2D492"/>
+  <polygon points="54,100 56,106 62,108 56,110 54,116 52,110 46,108 52,106" fill="#F2D492"/>
+</svg>
