@@ -18,4 +18,4 @@
 - Use `line-console/flex-episode-01.json` and `line-console/flex-teasers-carousel.json` for your Flex card broadcasts/replies.
 
 ## Step 3: Phone WebView Acceptance Check
-- Open `https://liff.line.me/2013071924-KZTXndl9` on your phone inside LINE to confirm `LIFF WebView · Connected` appears in the bottom-right footer and all 4 beats, Fussa stops, and the Jan 24, 2027 Lenda cohort work smoothly.
+- Open `https://liff.line.me/2013071924-KZTXndl9` on your phone inside LINE to confirm `LIFF WebView · Connected` appears in the bottom-right footer and all 4 beats, Fussa stops, and the Jan 24, 2027 Renda cohort work smoothly.
