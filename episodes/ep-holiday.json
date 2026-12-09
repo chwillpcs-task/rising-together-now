@@ -89,7 +89,8 @@
       "stickerToast": "ファイト！ · You Got This!",
       "visualPrompt": "Medium shot of an older Japanese community elder and a younger man standing before a traditional cedar and iron neighborhood hall gate on a snowy December night in Tokyo, warm paper-and-wood gate lantern glowing softly, frost on timber beams, deep slate-blue night sky, grounded Shenmue-style atmospheric warmth, zero neon.",
       "motion": "breathe snow",
-      "motionSpec": "Steady hand positioning a brass key near the gate lock while light snow flurries drift past the warm lantern."
+      "motionSpec": "Steady hand positioning a brass key near the gate lock while light snow flurries drift past the warm lantern.",
+      "art": "./img/holiday/kuromasu-05.webp"
     },
     {
       "beatNumber": 6,
@@ -105,7 +106,8 @@
       "stickerToast": "ほっこり · Sending Warmth",
       "visualPrompt": "Atmospheric street-level illustration of a Japanese man walking steadily down a narrow fog-draped Tokyo residential lane at night, warm amber light glowing through wooden-framed house windows and glass doors along the lane, wet cobblestones, muted cedar and warm gold palette, calm determined posture, zero neon.",
       "motion": "breathe fog",
-      "motionSpec": "Measured, calm forward step along the narrow lane as thin winter fog drifts past warm window light."
+      "motionSpec": "Measured, calm forward step along the narrow lane as thin winter fog drifts past warm window light.",
+      "art": "./img/holiday/kuromasu-06.webp"
     },
     {
       "beatNumber": 7,
@@ -121,7 +123,8 @@
       "stickerToast": "おはよう！ · Good Morning!",
       "visualPrompt": "Serene dawn illustration from a modest wooden balcony overlooking traditional frost-dusted Tokyo neighborhood tile rooftops on Christmas morning, pale warm golden sunrise breaking through thinning winter mist, a man in a dark coat standing quietly in profile, warm natural tones, peaceful atmosphere, zero neon.",
       "motion": "breathe glow",
-      "motionSpec": "Slow breath exhale as pale golden dawn light brightens softly across frost-dusted roof tiles."
+      "motionSpec": "Slow breath exhale as pale golden dawn light brightens softly across frost-dusted roof tiles.",
+      "art": "./img/holiday/kuromasu-07.webp"
     },
     {
       "beatNumber": 8,
@@ -137,7 +140,8 @@
       "stickerToast": "乾杯！良いお年を · Cheers to the Season!",
       "visualPrompt": "Warm interior eye-level illustration of three neighbors—Eiji, Miguel, and elderly Taro—gathered around a low cedar table inside a cozy Tokyo room on Christmas morning, steaming mugs and simple pastries on ceramic plates, soft golden sunlight streaming through a wooden window frame, rich natural textures, heartfelt community warmth, zero neon.",
       "motion": "breathe steam glow",
-      "motionSpec": "Soft steam rising from three mugs on the low cedar table as morning light shifts gently across the wood grain."
+      "motionSpec": "Soft steam rising from three mugs on the low cedar table as morning light shifts gently across the wood grain.",
+      "art": "./img/holiday/kuromasu-08.webp"
     }
   ]
 }
