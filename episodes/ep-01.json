@@ -36,7 +36,8 @@
       "copyEn": "Along the Chuo Ome Line in Fussa, everyday life moves at a welcoming neighborhood pace—where shopkeepers, students, and longtime residents share the same crosswalks, evening train crossings, and community spaces.",
       "copyJa": "福生を通る中央・青梅線沿いでは、地元の店主や学生、長く暮らす住民たちが同じ横断歩道や夕暮れの踏切、地域の集いの場を行き交いながら、日常のつながりを育んでいます。",
       "muteCueEn": "[Visual Cue: Silver-and-orange Chuo Ome Line train passing a Fussa crossing at sunset beside warm storefronts.]",
-      "muteCueJa": "[視覚キュー: 夕暮れの福生の踏切を通過する中央・青梅線の電車と、灯りのともる商店街]"
+      "muteCueJa": "[視覚キュー: 夕暮れの福生の踏切を通過する中央・青梅線の電車と、灯りのともる商店街]",
+      "art": "./img/ep01-crossing.webp"
     },
     {
       "beatNumber": 2,
