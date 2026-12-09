@@ -7,7 +7,16 @@
   "streamLinkUrl": null,
   "streamButtonLabelEn": "Watch Lenda Live · Jan 24",
   "streamButtonLabelJa": "レンダ選手 1/24 試合をライブ観戦",
-  "archiveEpisodes": [],
+  "archiveEpisodes": [
+    {
+      "episodeId": "ep-holiday",
+      "releaseLabel": "Christmas 2026 Special",
+      "titleEn": "Kuromasu no Sei Naru Yoru (The Holy Night of Black Fog)",
+      "titleJa": "黒霧の聖なる夜 — クリスマス・キャロル",
+      "subtitleEn": "An imagined Christmas story in eight beats, from Shinjuku 3-Chome to Christmas morning.",
+      "subtitleJa": "新宿3丁目からクリスマスの朝へ、想像のクリスマスストーリー全8話。"
+    }
+  ],
   "comingTeasers": [
     {
       "episodeId": "ep-02",
