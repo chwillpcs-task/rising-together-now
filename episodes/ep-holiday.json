@@ -18,7 +18,11 @@
       "headlineJa": "1. ネオンの上の事務所",
       "bodyEn": "Rain streaks the 2F window above a Shinjuku pachinko parlor. Inside, 70-something landlord Ebenezer \"Eiji\" Kuroda scowls over rental ledgers and hanko stamps—his face reflected right across the glowing Korean BBQ, Nepali curry, and Filipino karaoke signs outside.",
       "bodyJa": "新宿3丁目のパチンコ店2階。70代の大家・黒田栄治（エイジ）は、韓国焼肉やネパールカレー、フィリピンパブのネオンが映り込む窓際で、古い台帳と印鑑を睨みつけている。",
-      "stickerToast": "メリークリスマス！ · Merry Christmas!"
+      "stickerToast": "メリークリスマス！ · Merry Christmas!",
+      "visualPrompt": "Eye-level cinematic illustration of a Japanese man in his late 30s wearing a dark wool coat and holding a worn brown ledger at the entrance of a quiet Tokyo neighborhood alley at winter dusk, damp stone pavement reflecting warm tungsten light from wooden storefronts, weathered cedar signs, soft mist, Shenmue-inspired warm muted palette, zero neon, realistic painterly detail, clean lower framing.",
+      "motion": "breathe drizzle",
+      "motionSpec": "Slow shoulder breathing rise/fall on Eiji with faint breath vapor and soft drizzle drift near a warm tungsten streetlamp.",
+      "art": "./img/holiday/kuromasu-01.webp"
     },
     {
       "beatNumber": 2,
@@ -31,7 +35,11 @@
       "headlineJa": "2. 満タンの緑ゲージ",
       "bodyEn": "Night-shift konbini clerk Miguel sets a warm bag of onigiri on Eiji's steel desk. Eiji waves him off without looking up: \"We don't need that foreign stuff.\" Miguel bows and steps out—leaving a tiny, full-green HP bar floating silently over the warm bag.",
       "bodyJa": "夜勤コンビニ店員のミゲルが温かいおにぎりの袋を机に置く。「よそ者のものはいらん」と顔を上げずに追い返すエイジ。静かに一礼して去るミゲルの後、おにぎりの上に満タンの緑HPバーが浮かぶ。",
-      "stickerToast": "さむいね〜 · Brrr, It's Cold!"
+      "stickerToast": "さむいね〜 · Brrr, It's Cold!",
+      "visualPrompt": "Warm eye-level scene at a traditional cedar-wood Tokyo street stall on a chilly December evening, elderly Japanese shopkeeper in a cloth apron handing a steaming ceramic tea cup to a man in a dark coat, soft amber tungsten bulb hanging under canvas eaves, muted slate-blue twilight background, rich wood grain textures, zero neon, grounded slice-of-life illustration.",
+      "motion": "breathe steam",
+      "motionSpec": "Gentle rising steam from the ceramic cup and broth pot with a small, steady nod from the shopkeeper.",
+      "art": "./img/holiday/kuromasu-02.webp"
     },
     {
       "beatNumber": 3,
@@ -44,7 +52,11 @@
       "headlineJa": "3. 午前2時のガチャ警告",
       "bodyEn": "At 2 AM, the old gacha machine in Eiji's corner rattles like iron chains. Capsules spill open—1980s photos with his late partner Marley, a lively Showa shopping street, and a \"NO FOREIGNERS\" sign Marley once tore down—before spitting out one worn gate key.",
       "bodyJa": "午前2時、部屋の隅のガチャマシンが鎖のように鳴り響く。亡き相棒マーリーとの80年代の写真や昭和の商店街の記憶が弾け、最後に古い商店街の門の鍵が転がり落ちる。",
-      "stickerToast": "暖かくしてね · Stay Warm!"
+      "stickerToast": "暖かくしてね · Stay Warm!",
+      "visualPrompt": "Intimate over-the-shoulder illustration of a Japanese man seated at a worn wooden desk in a quiet Tokyo room at night, brass desk lamp casting a warm golden pool over an open handwritten ledger and old brass keys, cedar bookshelves and frosted glass window in background, warm shadows, muted earthy palette, zero neon, grounded cinematic realism.",
+      "motion": "breathe glow",
+      "motionSpec": "Subtle finger tap on the open ledger page with almost imperceptible warm shift in the brass desk lamp pool.",
+      "art": "./img/holiday/kuromasu-03.webp"
     },
     {
       "beatNumber": 4,
@@ -57,7 +69,11 @@
       "headlineJa": "4. 1985年：みんながいなきゃ",
       "bodyEn": "An 8-bit Space Harrier sprite zips through a cel-shaded 1985 alley. Young Eiji laughs over shochu with Marley, a Korean-Japanese tailor, and a Filipino jazz singer: \"This street is nothing without all of us.\" Then the window snaps back to 2026 cold blue.",
       "bodyJa": "ドット絵のスペースハリアーが駆け抜ける1985年の路地。若き日のエイジはマーリーや在日コリアンの仕立屋、フィリピン人歌手と焼酎を交わし笑う。「みんながいなきゃ、この街じゃない」。",
-      "stickerToast": "よい休日を！ · Happy Holidays!"
+      "stickerToast": "よい休日を！ · Happy Holidays!",
+      "visualPrompt": "Two men—one Japanese in a wool coat and one Latino friend in a heavy canvas jacket—talking beneath the weathered wooden awning of a closed Tokyo neighborhood shop on a cold winter night, warm amber porch light illuminating their faces, damp asphalt street, muted cedar and slate tones, authentic street-level framing, zero neon.",
+      "motion": "breathe steam",
+      "motionSpec": "Subtle weight shift on Miguel as he lifts the thermos cap with faint warm vapor rising.",
+      "art": "./img/holiday/kuromasu-04.webp"
     },
     {
       "beatNumber": 5,
@@ -70,7 +86,10 @@
       "headlineJa": "5. このイベントはスキップできない",
       "bodyEn": "A Crazy Taxi ghost honks through rain-slicked Kabukicho to Miguel's konbini. Inside, Rosa works the register while young Taro—medicine beside his homework on a milk crate—draws Eiji's building with a red heart. When Eiji turns to leave, the ghost locks the QTE prompt.",
       "bodyJa": "クレイジータクシーの霊が雨の歌舞伎町を抜けミゲルのコンビニへ。レジに立つ妻ローザ、ミルク箱の上で薬の横にエイジのビルと赤いハートの絵を描く末っ子タロウ。立ち去ろうとするエイジの目の前で「✕ 立ち去る」のQTEが灰色のままロックされる。",
-      "stickerToast": "ファイト！ · You Got This!"
+      "stickerToast": "ファイト！ · You Got This!",
+      "visualPrompt": "Medium shot of an older Japanese community elder and a younger man standing before a traditional cedar and iron neighborhood hall gate on a snowy December night in Tokyo, warm paper-and-wood gate lantern glowing softly, frost on timber beams, deep slate-blue night sky, grounded Shenmue-style atmospheric warmth, zero neon.",
+      "motion": "breathe snow",
+      "motionSpec": "Steady hand positioning a brass key near the gate lock while light snow flurries drift past the warm lantern."
     },
     {
       "beatNumber": 6,
@@ -83,7 +102,10 @@
       "headlineJa": "6. 「まだ終わらない」",
       "bodyEn": "A silent Ryo-style ghost in a leather jacket points down a gray, shuttered street. The konbini is boarded up; an empty gacha machine stands in the rain. Eiji picks up Taro's torn, rain-soaked card—the only red left—as the ghost crushes a flickering GAME OVER banner: \"Not yet.\"",
       "bodyJa": "革ジャンの霊が指差す先には、シャッターが閉まり「貸店舗」の張り紙だけの灰色の通り。雨に濡れて破れたタロウのカードの赤いハートだけを握りしめるエイジの前で、霊が「GAME OVER」の表示を握りつぶす。「まだだ」。",
-      "stickerToast": "ほっこり · Sending Warmth"
+      "stickerToast": "ほっこり · Sending Warmth",
+      "visualPrompt": "Atmospheric street-level illustration of a Japanese man walking steadily down a narrow fog-draped Tokyo residential lane at night, warm amber light glowing through wooden-framed house windows and glass doors along the lane, wet cobblestones, muted cedar and warm gold palette, calm determined posture, zero neon.",
+      "motion": "breathe fog",
+      "motionSpec": "Measured, calm forward step along the narrow lane as thin winter fog drifts past warm window light."
     },
     {
       "beatNumber": 7,
@@ -96,7 +118,10 @@
       "headlineJa": "7. 看板を外す朝",
       "bodyEn": "Snow falls in bright morning light. In his cardigan, Eiji swings a hammer awkwardly until the \"NO FOREIGNERS\" sign clatters off the gate—a bucket of hot karaage and the gacha machine waiting at his feet.",
       "bodyJa": "朝の光と雪の中、カーディガン姿のエイジが不器用な手つきで金槌を振るい、門の「外国人お断り」の看板を叩き落とす。足元には熱々の唐揚げバケツとガチャマシン。",
-      "stickerToast": "おはよう！ · Good Morning!"
+      "stickerToast": "おはよう！ · Good Morning!",
+      "visualPrompt": "Serene dawn illustration from a modest wooden balcony overlooking traditional frost-dusted Tokyo neighborhood tile rooftops on Christmas morning, pale warm golden sunrise breaking through thinning winter mist, a man in a dark coat standing quietly in profile, warm natural tones, peaceful atmosphere, zero neon.",
+      "motion": "breathe glow",
+      "motionSpec": "Slow breath exhale as pale golden dawn light brightens softly across frost-dusted roof tiles."
     },
     {
       "beatNumber": 8,
@@ -109,7 +134,10 @@
       "headlineJa": "8. 5つの言葉の「ありがとう」",
       "bodyEn": "Eiji bows deeply at Miguel's door: \"I was wrong. This street is nothing without all of us.\" Inside, Japanese, Brazilian, Nigerian (Haruki & Amara), Nepali, and Filipino neighbors crowd shoulder-to-shoulder as Taro hands Eiji a new heart card and the gacha drops the gate key.",
       "bodyJa": "ミゲルの玄関で深く頭を下げるエイジ。「私が間違っていた。みんながいなきゃ、この街じゃない」。日本、ブラジル、ナイジェリア（ハルキとアマラ）、ネパール、フィリピンの隣人たちが肩を寄せ合う中、タロウが新しいハートのカードを差し出し、ガチャから門の鍵が転がり出る。",
-      "stickerToast": "乾杯！良いお年を · Cheers to the Season!"
+      "stickerToast": "乾杯！良いお年を · Cheers to the Season!",
+      "visualPrompt": "Warm interior eye-level illustration of three neighbors—Eiji, Miguel, and elderly Taro—gathered around a low cedar table inside a cozy Tokyo room on Christmas morning, steaming mugs and simple pastries on ceramic plates, soft golden sunlight streaming through a wooden window frame, rich natural textures, heartfelt community warmth, zero neon.",
+      "motion": "breathe steam glow",
+      "motionSpec": "Soft steam rising from three mugs on the low cedar table as morning light shifts gently across the wood grain."
     }
   ]
 }
