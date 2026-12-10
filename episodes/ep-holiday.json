@@ -1,225 +1,310 @@
 {
   "id": "ep-holiday",
-  "slug": "kuromasu-no-sei-naru-yoru",
-  "title": "Kuromasu no Sei Naru Yoru",
-  "subtitle": "Kindness is Always in Season",
-  "eraBaseline": "modern-day-tokyo",
-  "visualDiscipline": {
-    "neon": false,
-    "copiedIp": false,
-    "traditionalMemoryActsOnly": [
-      "act-2-past"
-    ]
+  "title": {
+    "en": "Kuromasu no Sei Naru Yoru",
+    "ja": "黒マスの聖なる夜"
   },
-  "stickerPack": "stickers/sticker-pack-christmas-2026.json",
+  "subtitle": {
+    "en": "Kindness has no seasons.",
+    "ja": "優しさに季節はない。"
+  },
+  "version": "1.0.0",
+  "totalSegments": 12,
   "segments": [
     {
-      "id": "seg-01",
-      "act": "act-1-cold",
-      "type": "still",
-      "title": "Cold Glass, Late Train",
-      "emotion": "detachment",
-      "image": "img/holiday/kuromasu-01.webp",
-      "caption": "Late train. Same glass.",
-      "palette": "cool-steel-fluorescent"
-    },
-    {
-      "id": "line-01",
-      "act": "act-1-cold",
-      "type": "line-chat",
-      "messages": [
-        {
-          "side": "right",
-          "text": "Heading home soon?",
-          "status": "Read 21:42"
-        }
-      ],
-      "stickers": [
-        "puppy-cold-sigh"
-      ]
-    },
-    {
-      "id": "seg-02",
-      "act": "act-1-cold",
-      "type": "still",
-      "title": "The Midnight Shift",
-      "emotion": "exhaustion",
-      "image": "img/holiday/kuromasu-02.webp",
-      "caption": "Midnight shift. Nobody's looking up.",
-      "palette": "konbini-white-wet-asphalt"
-    },
-    {
-      "id": "seg-03",
-      "act": "act-1-cold",
-      "type": "still",
-      "title": "Shinjuku 3-Chome, 2:00 a.m.",
-      "emotion": "restless-pause",
-      "image": "img/holiday/kuromasu-03.webp",
-      "caption": "Two in the morning. One coin left.",
-      "palette": "sodium-streetlight-damp-tile"
-    },
-    {
-      "id": "line-02",
-      "act": "act-1-cold",
-      "type": "line-half-card",
-      "cardTitle": "2:00 a.m. — Shinjuku 3-Chome",
-      "actionLabel": "Turn the dial",
-      "stickers": [
-        "puppy-head-tilt"
-      ]
-    },
-    {
-      "id": "seg-04",
-      "act": "act-2-past",
-      "type": "still",
-      "title": "Before the Rush",
-      "emotion": "nostalgic-warmth",
-      "image": "img/holiday/kuromasu-04.webp",
-      "caption": "Before the rush.",
-      "palette": "showa-amber-faded-snow"
-    },
-    {
-      "id": "seg-05",
-      "act": "act-2-past",
-      "type": "still",
-      "title": "Two Paper Cups",
-      "emotion": "ache",
-      "image": "img/holiday/kuromasu-05.webp",
-      "caption": "Someone waited.",
-      "palette": "cedar-amber-steam"
-    },
-    {
-      "id": "line-03",
-      "act": "act-2-past",
-      "type": "line-memory-card",
-      "theme": "warm-cedar",
-      "caption": "A winter you almost forgot.",
-      "stickers": [
-        "xmas-03",
-        "xmas26-plum"
-      ]
-    },
-    {
-      "id": "seg-06",
-      "act": "act-3-present-future",
-      "type": "still",
-      "title": "Warmth Behind the Door",
-      "emotion": "bittersweet-warmth",
-      "image": "img/holiday/kuromasu-06.webp",
-      "caption": "Right down the hall. Still warm.",
-      "palette": "tungsten-apartment-wood"
-    },
-    {
-      "id": "line-04",
-      "act": "act-3-present-future",
-      "type": "line-chat",
-      "messages": [
-        {
-          "side": "left",
-          "text": "Did you eat yet?"
+      "id": "stave-1-ledgers",
+      "index": 1,
+      "stave": {
+        "en": "Stave 1: Scrooge & Marley",
+        "ja": "第一節：スクルージとマーレイ"
+      },
+      "image": "img/holiday/kuromasu-01-ledgers.jpg",
+      "title": {
+        "en": "The Rental Ledgers",
+        "ja": "家賃台帳"
+      },
+      "caption": {
+        "en": "Cold numbers. Closed doors. A sign taped to the glass.",
+        "ja": "冷たい数字。閉ざされた扉。ガラスに貼られた張り紙。"
+      },
+      "linePopup": {
+        "sender": {
+          "en": "Haruki",
+          "ja": "ハルキ"
         },
-        {
-          "side": "left",
-          "text": "Saving you a seat."
-        }
-      ],
-      "stickers": [
-        "puppy-warm-mug"
-      ]
+        "text": {
+          "en": "Uncle Eiji, saving you a seat tonight.",
+          "ja": "英二おじさん、今夜も席を空けて待ってるよ。"
+        },
+        "meta": "Read 21:42",
+        "sticker": "puppy-cold-sigh",
+        "delayMs": 1200
+      }
     },
     {
-      "id": "seg-07",
-      "act": "act-3-present-future",
-      "type": "still",
-      "title": "The Empty Overpass",
-      "emotion": "heavy-sadness",
-      "image": "img/holiday/kuromasu-07.webp",
-      "caption": "Quiet doesn't mean peaceful.",
-      "palette": "desaturated-slate-overcast"
+      "id": "stave-1-konbini",
+      "index": 2,
+      "stave": {
+        "en": "Stave 1: Scrooge & Marley",
+        "ja": "第一節：スクルージとマーレイ"
+      },
+      "image": "img/holiday/kuromasu-02-konbini.jpg",
+      "title": {
+        "en": "Miguel's Night Shift",
+        "ja": "ミゲルの夜勤"
+      },
+      "caption": {
+        "en": "Midnight at the konbini. Miguel slides a hot can across without asking.",
+        "ja": "深夜のコンビニ。ミゲルは何も言わず、温かい缶を差し出した。"
+      }
     },
     {
-      "id": "seg-08",
-      "act": "act-3-present-future",
-      "type": "still",
-      "title": "Zero Notifications",
-      "emotion": "dread",
-      "image": "img/holiday/kuromasu-08.webp",
-      "caption": "If nothing changes.",
-      "palette": "cold-gray-dim-screen"
+      "id": "stave-1-marley",
+      "index": 3,
+      "stave": {
+        "en": "Stave 1: Scrooge & Marley",
+        "ja": "第一節：スクルージとマーレイ"
+      },
+      "image": "img/holiday/kuromasu-03-marley.jpg",
+      "title": {
+        "en": "2:00 a.m. · Shinjuku 3-Chome",
+        "ja": "午前2時・新宿三丁目"
+      },
+      "caption": {
+        "en": "Marley steps from the shadow in chains of keys and ledgers: 'Change tonight, Eiji—or wear the same chains.'",
+        "ja": "鍵と台帳の鎖を引きずり、マーレイが影から現れる。「今夜変われ、英二——さもなくば同じ鎖を背負うぞ。」"
+      },
+      "halfCard": {
+        "title": {
+          "en": "2:00 a.m. · Shinjuku 3-Chome",
+          "ja": "午前2時・新宿三丁目"
+        },
+        "body": {
+          "en": "Three visitations wait before morning.",
+          "ja": "夜明けまでに、三つの精霊が訪れる。"
+        },
+        "button": {
+          "en": "Turn the dial",
+          "ja": "ダイヤルを回す"
+        },
+        "sticker": "puppy-head-tilt"
+      }
     },
     {
-      "id": "line-05",
-      "act": "act-3-present-future",
-      "type": "line-chat",
-      "messages": [],
-      "stickers": [
-        "puppy-quiet-lookup"
-      ]
+      "id": "stave-2-past-1985",
+      "index": 4,
+      "stave": {
+        "en": "Stave 2: Christmas Past (1985)",
+        "ja": "第二節：過去のクリスマス（1985年）"
+      },
+      "image": "img/holiday/kuromasu-04-past-1985.jpg",
+      "title": {
+        "en": "The 1985 Crossroads",
+        "ja": "1985年の記憶"
+      },
+      "caption": {
+        "en": "Before the walls went up—two paper cups of hot tea in the snow, and neighbors who showed up when the storm hit.",
+        "ja": "壁を作る前の冬——雪の中で分け合った二杯の熱いお茶と、嵐の夜に手を差し伸べてくれた隣人たち。"
+      },
+      "linePopup": {
+        "sender": {
+          "en": "Memory · 1985",
+          "ja": "記憶・1985年"
+        },
+        "text": {
+          "en": "A winter you almost forgot.",
+          "ja": "忘れかけていた、あの冬。"
+        },
+        "sticker": "xmas26-plum",
+        "delayMs": 1200
+      }
     },
     {
-      "id": "seg-09",
-      "act": "act-4-celebration",
-      "type": "still",
-      "title": "Still Time",
-      "emotion": "sudden-relief",
-      "image": "img/holiday/kuromasu-09.webp",
-      "caption": "Still time.",
-      "palette": "crisp-morning-gold-blue"
+      "id": "stave-3-present-table",
+      "index": 5,
+      "stave": {
+        "en": "Stave 3: Christmas Present",
+        "ja": "第三節：現在のクリスマス"
+      },
+      "image": "img/holiday/kuromasu-05-present-table.jpg",
+      "title": {
+        "en": "Haruki & Amara's Table",
+        "ja": "ハルキとアマラの食卓"
+      },
+      "caption": {
+        "en": "An extra plate set for an uncle who never answered.",
+        "ja": "返事もしなかった叔父のために、今も空けられた一席。"
+      },
+      "linePopup": {
+        "sender": {
+          "en": "Haruki",
+          "ja": "ハルキ"
+        },
+        "text": {
+          "en": "Did you eat yet? Saving you a seat.",
+          "ja": "もう食べた？席、空けてあるよ。"
+        },
+        "sticker": "puppy-warm-mug",
+        "delayMs": 1200
+      }
     },
     {
-      "id": "seg-10",
-      "act": "act-4-celebration",
-      "type": "still",
-      "title": "Two Cups, One Box",
-      "emotion": "joy",
-      "image": "img/holiday/kuromasu-10.webp",
-      "caption": "Two cups. One box.",
-      "palette": "bright-winter-daylight"
+      "id": "stave-3-american-family",
+      "index": 6,
+      "stave": {
+        "en": "Stave 3: Christmas Present",
+        "ja": "第三節：現在のクリスマス"
+      },
+      "image": "img/holiday/kuromasu-06-american-family.jpg",
+      "title": {
+        "en": "Far From Home",
+        "ja": "遠い故郷"
+      },
+      "caption": {
+        "en": "'When can we see Grandma?' — 'In a few years, after we can go back.'",
+        "ja": "「おばあちゃんにはいつ会えるの？」——「あと数年、帰れるようになったらね。」"
+      }
     },
     {
-      "id": "line-06",
-      "act": "act-4-celebration",
-      "type": "line-chat",
-      "messages": [
-        {
-          "side": "right",
-          "text": "On my way."
-        }
-      ],
-      "stickers": [
-        "puppy-scarf-wave",
-        "puppy-cake-box"
-      ]
+      "id": "stave-4-flight",
+      "index": 7,
+      "stave": {
+        "en": "Stave 4: Christmas Yet to Come",
+        "ja": "第四節：未来のクリスマス"
+      },
+      "image": "img/holiday/kuromasu-07-flight.jpg",
+      "title": {
+        "en": "Above the Silent Plain",
+        "ja": "静まり返る関東の上空"
+      },
+      "caption": {
+        "en": "No words. Just the cold wind over a darkened city, and a silent hand pointing west along Route 16.",
+        "ja": "言葉はない。灯りの消えた街の上を吹く冷たい風と、国道16号の西を指す無言の手だけ。"
+      }
     },
     {
-      "id": "seg-11",
-      "act": "act-4-celebration",
-      "type": "still",
-      "title": "Everybody's Out",
-      "emotion": "community-celebration",
-      "image": "img/holiday/kuromasu-11.webp",
-      "caption": "Everybody's out.",
-      "palette": "vibrant-daylight-shotengai"
+      "id": "stave-4-yokota",
+      "index": 8,
+      "stave": {
+        "en": "Stave 4: Christmas Yet to Come",
+        "ja": "第四節：未来のクリスマス"
+      },
+      "image": "img/holiday/kuromasu-08-yokota.jpg",
+      "title": {
+        "en": "Yokota: Permanently Closed",
+        "ja": "横田基地・恒久閉鎖"
+      },
+      "caption": {
+        "en": "Weeds climb the rusted gate. Permanently closed.",
+        "ja": "雑草が錆びた門を覆う。横田基地、恒久閉鎖。"
+      }
     },
     {
-      "id": "seg-12",
-      "act": "act-4-celebration",
-      "type": "still",
-      "title": "Kindness is Always in Season",
-      "emotion": "warm-resolution",
-      "image": "img/holiday/kuromasu-12.webp",
-      "caption": "Pass it across the doorway.",
-      "palette": "warm-cedar-sunlight"
+      "id": "stave-4-yokosuka",
+      "index": 9,
+      "stave": {
+        "en": "Stave 4: Christmas Yet to Come",
+        "ja": "第四節：未来のクリスマス"
+      },
+      "image": "img/holiday/kuromasu-09-yokosuka.jpg",
+      "title": {
+        "en": "Yokosuka: Empty Harbor",
+        "ja": "横須賀・空の港"
+      },
+      "caption": {
+        "en": "The last ships clear the breakwater. Nobody comes back.",
+        "ja": "最後の艦影が防波堤を越えていく。誰も戻らない。"
+      }
     },
     {
-      "id": "line-finale",
-      "act": "act-4-celebration",
-      "type": "line-closing-card",
-      "headline": "Kindness is Always in Season.",
-      "subline": "Kuromasu no Sei Naru Yoru — Rising Together Now",
-      "stickers": [
-        "puppy-kindness-wave"
-      ]
+      "id": "stave-4-locked-gate-taro",
+      "index": 10,
+      "stave": {
+        "en": "Stave 4: Christmas Yet to Come",
+        "ja": "第四節：未来のクリスマス"
+      },
+      "image": "img/holiday/kuromasu-10-locked-gate-taro.jpg",
+      "title": {
+        "en": "Not Yet",
+        "ja": "まだ、間に合う"
+      },
+      "caption": {
+        "en": "A cold key outside a locked gate. Taro's torn card in the rain. 'Not yet.'",
+        "ja": "閉ざされた門の前、冷たい鍵。雨に濡れた太郎のカード。「まだ、間に合う。」"
+      },
+      "linePopup": {
+        "sender": {
+          "en": "LINE",
+          "ja": "LINE"
+        },
+        "text": {
+          "en": "No new messages.",
+          "ja": "新着メッセージはありません。"
+        },
+        "sticker": "puppy-quiet-lookup",
+        "delayMs": 1200
+      }
+    },
+    {
+      "id": "stave-5-sign-down",
+      "index": 11,
+      "stave": {
+        "en": "Stave 5: Christmas Morning Redemption",
+        "ja": "第五節：クリスマスの朝の救済"
+      },
+      "image": "img/holiday/kuromasu-11-sign-down.jpg",
+      "title": {
+        "en": "Taking the Sign Down",
+        "ja": "張り紙を外す朝"
+      },
+      "caption": {
+        "en": "Morning gold over Shinjuku. The sign comes down—and a quiet nod of thanks on the walk.",
+        "ja": "新宿に差す朝の光。張り紙を外し、すれ違う隣人に静かにうなずく。"
+      },
+      "linePopup": {
+        "sender": {
+          "en": "Eiji",
+          "ja": "英二"
+        },
+        "text": {
+          "en": "On my way.",
+          "ja": "今から行く。"
+        },
+        "sticker": "puppy-scarf-wave",
+        "delayMs": 1200
+      }
+    },
+    {
+      "id": "stave-5-miguels-door",
+      "index": 12,
+      "stave": {
+        "en": "Stave 5: Christmas Morning Redemption",
+        "ja": "第五節：クリスマスの朝の救済"
+      },
+      "image": "img/holiday/kuromasu-12-miguels-door.jpg",
+      "title": {
+        "en": "Kindness Has No Seasons",
+        "ja": "優しさに季節はない"
+      },
+      "caption": {
+        "en": "This street is nothing without all of us. Eiji takes his seat at the table.",
+        "ja": "みんながいてこそ、この街だ。英二はようやく、みんなの輪の中に座った。"
+      },
+      "halfCard": {
+        "title": {
+          "en": "Kindness has no seasons.",
+          "ja": "優しさに季節はない。"
+        },
+        "body": {
+          "en": "Thank you for walking through Shinjuku with us this winter.",
+          "ja": "この冬、新宿の夜を一緒に歩いてくれてありがとう。"
+        },
+        "button": {
+          "en": "Share / Close",
+          "ja": "シェア・閉じる"
+        },
+        "sticker": "puppy-kindness-wave"
+      }
     }
   ]
 }
