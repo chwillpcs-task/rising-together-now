@@ -191,6 +191,70 @@
   .line-card.closing { background: var(--line-green-soft); border-color: var(--line-green); }
   .line-action { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--line-green); color: #fff; font-weight: 700; font-size: 13.5px; border: none; cursor: pointer; }
 
+  /* Finalized ep-holiday (Checkpoint 026): floating linePopup toast + half-card drawers */
+  .line-popup {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 14%;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(17, 24, 39, 0.75);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    padding: 8px 14px 8px 8px;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .line-popup.visible { opacity: 1; transform: translateY(0); }
+  .line-popup-sticker { flex: 0 0 auto; }
+  .line-popup-sticker img { width: 44px; height: 44px; display: block; }
+  .line-popup-body { min-width: 0; }
+  .line-popup-sender { font-size: 11px; font-weight: 800; color: #ffd97d; }
+  .line-popup-text { font-size: 13px; line-height: 1.4; }
+  .line-popup-meta { font-size: 10.5px; color: rgba(255, 255, 255, 0.65); margin-top: 2px; }
+  .half-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 50%;
+    z-index: 7;
+    background: rgba(17, 24, 39, 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px 16px 0 0;
+    padding: 18px 16px 14px;
+    color: #fff;
+    text-align: center;
+    overflow-y: auto;
+    transform: translateY(102%);
+    transition: transform 0.3s ease;
+  }
+  .half-drawer.visible { transform: translateY(0); }
+  .half-drawer h3 { margin: 6px 0; font-size: 15px; color: #fff; }
+  .half-drawer p { margin: 0 0 12px; font-size: 13px; color: rgba(255, 255, 255, 0.85); }
+  .half-drawer-sticker img { width: 64px; height: 64px; }
+  .half-drawer-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    cursor: pointer;
+  }
+
   .art-stage {
     border-radius: 12px;
     overflow: hidden;
@@ -783,17 +847,18 @@
     return out;
   }
 
-  // 12-segment holiday: episodes whose story is a segments array (stills +
-  // LINE breaks) instead of beats. Sets episodeId from id so the existing
+  // Finalized 12-segment holiday (Checkpoint 026): episodes whose story is
+  // a segments array of bilingual stills (with linePopup / halfCard overlays)
+  // instead of beats. Sets episodeId from id so the existing
   // ep-holiday checks keep working. First load of the segment shape resets
   // saved progress to the start, since the old beat positions no longer exist.
   function normalizeEpisode(ep) {
     if (!ep) return ep;
     if (Array.isArray(ep.segments) && ep.segments.length > 0) {
       ep.episodeId = ep.id || ep.episodeId || "ep-holiday";
-      if (userState.epVersion !== "segments-v1") {
+      if (userState.epVersion !== "segments-v2") {
         userState.beatIndex = 0;
-        userState.epVersion = "segments-v1";
+        userState.epVersion = "segments-v2";
         saveLocalState();
       }
       if (userState.beatIndex >= ep.segments.length) userState.beatIndex = 0;
@@ -1013,9 +1078,79 @@
     }
   }
 
-  // 12-segment holiday renderer: stills and LINE breaks in one sequence.
-  // Titles and captions are English-only in the drop-in JSON (no Japanese
-  // fields were supplied); Japanese copy needs the tester before it is added.
+  // Finalized 12-segment holiday renderer (Checkpoint 026): bilingual stills
+  // with a floating linePopup toast overlay and exactly two half-card drawers
+  // (segments 3 and 12). Titles, captions, stave labels, popups and drawers
+  // are {en, ja} objects; Japanese mode reads the ja fields directly — no
+  // English fallback anywhere on the card. Zero spacer cards: every swipe
+  // advances directly to the next story card.
+  let linePopupTimer = null;
+  function clearLinePopup() {
+    if (linePopupTimer) { clearTimeout(linePopupTimer); linePopupTimer = null; }
+    const p = document.getElementById("line-popup");
+    if (p) p.remove();
+  }
+  function dismissLinePopup() { clearLinePopup(); }
+  function showLinePopup(seg) {
+    const isJa = userState.lang === "ja";
+    const pop = seg.linePopup;
+    if (!pop) return;
+    const sender = (pop.sender && pop.sender[isJa ? "ja" : "en"]) || "";
+    const text = (pop.text && pop.text[isJa ? "ja" : "en"]) || "";
+    const meta = pop.meta || "";
+    const sticker = pop.sticker ? stickerImg(pop.sticker) : "";
+    const stage = document.getElementById("art-stage");
+    if (!stage) return;
+    const el = document.createElement("div");
+    el.className = "line-popup";
+    el.id = "line-popup";
+    el.setAttribute("role", "button");
+    el.onclick = dismissLinePopup;
+    el.innerHTML = (sticker ? `<div class="line-popup-sticker">${sticker}</div>` : "")
+      + `<div class="line-popup-body"><div class="line-popup-sender">${sender}</div>`
+      + `<div class="line-popup-text">${text}</div>`
+      + (meta ? `<div class="line-popup-meta">${meta}</div>` : "") + `</div>`;
+    stage.appendChild(el);
+    requestAnimationFrame(() => el.classList.add("visible"));
+  }
+  function closeHalfDrawer() {
+    const d = document.getElementById("half-drawer");
+    if (d) d.remove();
+  }
+  function halfDrawerAction() {
+    const segs = episodeData.segments || [];
+    const isLast = userState.beatIndex >= segs.length - 1;
+    if (!isLast) { stepBeat(1); return; }
+    // Card 12 finale: Share / Close.
+    const url = location.href.split("?")[0] + "?ep=ep-holiday";
+    if (navigator.share) {
+      navigator.share({ title: "Kuromasu no Sei Naru Yoru", text: "Kindness has no seasons.", url: url })
+        .catch(() => {})
+        .finally(closeHalfDrawer);
+    } else {
+      closeHalfDrawer();
+    }
+  }
+  function showHalfDrawer(seg) {
+    const isJa = userState.lang === "ja";
+    const hc = seg.halfCard;
+    if (!hc) return;
+    const title = (hc.title && hc.title[isJa ? "ja" : "en"]) || "";
+    const body = (hc.body && hc.body[isJa ? "ja" : "en"]) || "";
+    const button = (hc.button && hc.button[isJa ? "ja" : "en"]) || "";
+    const sticker = hc.sticker ? stickerImg(hc.sticker) : "";
+    const stage = document.getElementById("art-stage");
+    if (!stage) return;
+    const el = document.createElement("div");
+    el.className = "half-drawer";
+    el.id = "half-drawer";
+    el.innerHTML = `<button class="half-drawer-close" onclick="closeHalfDrawer()" aria-label="Close">\u2715</button>`
+      + (sticker ? `<div class="half-drawer-sticker">${sticker}</div>` : "")
+      + `<h3>${title}</h3><p>${body}</p>`
+      + `<button class="line-action" onclick="halfDrawerAction()">${button}</button>`;
+    stage.appendChild(el);
+    requestAnimationFrame(() => el.classList.add("visible"));
+  }
   const SEGMENT_ACT_LABELS = {
     "act-1-cold": "ACT I · COLD",
     "act-2-past": "ACT II · CHRISTMAS PAST",
@@ -1026,9 +1161,28 @@
     const isJa = userState.lang === "ja";
     const segs = episodeData.segments;
     const seg = segs[userState.beatIndex] || segs[0];
+    clearLinePopup();
+    closeHalfDrawer();
     document.getElementById("beat-pips").innerHTML = segs.map((_, i) =>
       `<div class="beat-pip ${i < userState.beatIndex ? "done" : i === userState.beatIndex ? "current" : ""}"></div>`
     ).join("");
+    // Finalized shape (Checkpoint 026): bilingual still + optional popup/drawer.
+    if (seg.image && seg.title && typeof seg.title === "object") {
+      const stage = document.getElementById("art-stage");
+      stage.innerHTML = `<div class="beat-art-wrap"><img class="beat-art-img" src="./${seg.image}" alt=""><div class="art-drift"></div></div>`;
+      document.getElementById("truth-badge").textContent = (seg.stave && seg.stave[isJa ? "ja" : "en"]) || "CHRISTMAS 2026";
+      document.getElementById("beat-title").textContent = seg.title[isJa ? "ja" : "en"] || "";
+      document.getElementById("beat-copy").textContent = (seg.caption && seg.caption[isJa ? "ja" : "en"]) || "";
+      if (seg.halfCard) showHalfDrawer(seg);
+      if (seg.linePopup) {
+        linePopupTimer = setTimeout(() => showLinePopup(seg), (seg.linePopup.delayMs || 1200));
+      }
+      document.getElementById("btn-prev").disabled = userState.beatIndex === 0;
+      const isLast = userState.beatIndex === segs.length - 1;
+      document.getElementById("btn-next").textContent =
+        isLast ? (isJa ? "\u3082\u3046\u4e00\u5ea6\u898b\u308b \u21ba" : "Replay the story \u21ba") : (isJa ? "\u6b21\u306e\u5834\u9762 \u2192" : "Next Beat \u2192");
+      return;
+    }
     document.getElementById("truth-badge").textContent = SEGMENT_ACT_LABELS[seg.act] || "CHRISTMAS 2026";
     const stage = document.getElementById("art-stage");
     let title = "", copy = "";
